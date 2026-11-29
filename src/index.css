@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap');
+@import "tailwindcss";
+
+/* Brand palette sampled from the Deepak Caterers menu PDF */
+@theme {
+  --color-maroon-900: #6F0E0F;   /* header/footer bands, primary buttons */
+  --color-maroon-700: #98191C;   /* category headings, active states */
+  --color-maroon-600: #8D171A;   /* hover */
+  --color-maroon-50:  #F6E7E7;   /* light maroon: selected rows, chips */
+  --color-gold-500:   #D0992F;   /* accents, dividers, admin strip */
+  --color-gold-100:   #F6EBD3;
+  --color-cream-50:   #F8F0E8;   /* page background */
+  --color-cream-25:   #FDFAF6;   /* cards */
+  --color-navy-700:   #2E3092;   /* item text (as in PDF) */
+  --color-brown-800:  #532E0E;   /* function header text */
+  --color-red-500:    #ED1C24;   /* date highlight, errors */
+  --color-ink-900:    #231F20;   /* body text */
+
+  --font-sans: "Poppins", "Hind Vadodara", "Hind", ui-sans-serif, sans-serif;
+  --font-gu: "Hind Vadodara", "Poppins", sans-serif;
+  --font-hi: "Hind", "Poppins", sans-serif;
+  --font-brand: "Cinzel", Georgia, serif;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-cream-50 text-ink-900 font-sans antialiased; }
+  /* When the UI language is Gujarati / Hindi, prefer the matching font */
+  html[lang="gu"] body { font-family: var(--font-gu); }
+  html[lang="hi"] body { font-family: var(--font-hi); }
+}

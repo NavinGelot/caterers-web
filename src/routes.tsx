@@ -1,0 +1,47 @@
+import { createBrowserRouter, Navigate } from 'react-router-dom'
+import { RequireAuth } from '@/features/auth/RequireAuth'
+import { LoginPage } from '@/features/auth/LoginPage'
+import { BuilderLayout } from '@/layouts/BuilderLayout'
+import { AdminLayout } from '@/layouts/AdminLayout'
+import { OrdersPage } from '@/features/builder/OrdersPage'
+import { OrderEditorPage } from '@/features/builder/OrderEditorPage'
+import { AdminHomePage } from '@/features/admin/AdminHomePage'
+import { ComingSoonPage } from '@/features/admin/ComingSoonPage'
+
+export const router = createBrowserRouter([
+  { path: '/login', element: <LoginPage /> },
+  {
+    element: <RequireAuth />,
+    children: [
+      { path: '/', element: <Navigate to="/app/orders" replace /> },
+
+      // Menu Builder area
+      {
+        path: '/app',
+        element: <BuilderLayout />,
+        children: [
+          { index: true, element: <Navigate to="orders" replace /> },
+          { path: 'orders', element: <OrdersPage /> },
+          { path: 'orders/new', element: <OrderEditorPage /> },
+          { path: 'orders/:orderId', element: <OrderEditorPage /> },
+        ],
+      },
+
+      // Admin / Setup area
+      {
+        path: '/admin',
+        element: <AdminLayout />,
+        children: [
+          { index: true, element: <AdminHomePage /> },
+          { path: 'categories', element: <ComingSoonPage titleKey="admin.nav.categories" /> },
+          { path: 'items', element: <ComingSoonPage titleKey="admin.nav.items" /> },
+          { path: 'function-types', element: <ComingSoonPage titleKey="admin.nav.functionTypes" /> },
+          { path: 'templates', element: <ComingSoonPage titleKey="admin.nav.templates" /> },
+          { path: 'constant-pages', element: <ComingSoonPage titleKey="admin.nav.constantPages" /> },
+          { path: 'accounts', element: <ComingSoonPage titleKey="admin.nav.accounts" /> },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <Navigate to="/" replace /> },
+])

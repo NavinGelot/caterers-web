@@ -1,0 +1,64 @@
+{
+  "app": {
+    "name": "Deepak Caterers",
+    "tagline": "Since 1971"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "logout": "Logout",
+    "comingSoon": "Coming soon",
+    "comingSoonText": "This screen will be built in the next chunk.",
+    "language": "Language"
+  },
+  "area": {
+    "builder": "Menu Builder",
+    "admin": "Admin",
+    "goAdmin": "Admin",
+    "goBuilder": "Back to Menu Builder"
+  },
+  "auth": {
+    "title": "Sign in",
+    "username": "Mobile / Username",
+    "password": "Password",
+    "submit": "Sign in",
+    "failed": "Login failed. Check your details and try again.",
+    "mockNote": "Dev mode: any username and password will work until the backend is ready."
+  },
+  "builder": {
+    "nav": {
+      "orders": "Orders",
+      "newOrder": "New order"
+    },
+    "orders": {
+      "title": "Orders",
+      "empty": "No orders yet. Create your first party menu.",
+      "create": "Create order"
+    },
+    "editor": {
+      "titleNew": "New order",
+      "titleEdit": "Edit order",
+      "party": "Party details",
+      "partyName": "Party name",
+      "locality": "Locality",
+      "venue": "Venue / address",
+      "functions": "Functions",
+      "functionsHint": "Functions, categories and items will be added here in Chunk 3.",
+      "preview": "Preview",
+      "previewLang": "PDF language"
+    }
+  },
+  "admin": {
+    "title": "Admin / Setup",
+    "welcome": "Manage the menu master data used by the Menu Builder.",
+    "nav": {
+      "home": "Overview",
+      "categories": "Categories",
+      "items": "Items",
+      "functionTypes": "Function types",
+      "templates": "Menu templates",
+      "constantPages": "Constant pages",
+      "accounts": "Accounts"
+    }
+  }
+}
