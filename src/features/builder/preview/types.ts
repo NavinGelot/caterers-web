@@ -12,8 +12,9 @@ export const INVOCATION: Record<PdfLanguage, string> = {
   en: 'Shree Ganeshay Namah',
 }
 
-export interface PartyPreview {
-  partyName: string
-  locality: string
-  venue: string
+/** Words printed around the menu, per PDF language (as in the sample PDF). */
+export const PRINT_WORDS: Record<PdfLanguage, { datePrefix: string; persons: string; live: string }> = {
+  gu: { datePrefix: 'તા.', persons: 'માણસો', live: 'લાઈવ' },
+  hi: { datePrefix: 'दि.', persons: 'व्यक्ति', live: 'लाइव' },
+  en: { datePrefix: '', persons: 'Persons', live: 'Live' },
 }

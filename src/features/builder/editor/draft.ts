@@ -1,0 +1,139 @@
+import type { Order, OrderRequest } from '@/api/orders'
+
+/**
+ * The editor's working copy of an order. Every function / section / line has a local `key`
+ * (stable while dragging); everything else mirrors the API request.
+ */
+export interface DraftLine {
+  key: string
+  itemId: number
+  live: boolean
+  choiceWithPrevious: boolean
+  note: string
+}
+export interface DraftSection {
+  key: string
+  categoryId: number | null
+  lines: DraftLine[]
+}
+export interface DraftFunction {
+  key: string
+  date: string
+  timeOfDayId: number | null
+  functionTypeId: number | null
+  customTitle: string
+  /** '' while the field is empty */
+  persons: number | ''
+  sections: DraftSection[]
+}
+export interface Draft {
+  partyName: string
+  locality: string
+  venue: string
+  mobile: string
+  invocation: string
+  notes: string
+  functions: DraftFunction[]
+}
+
+let counter = 0
+export const newKey = () => `k${Date.now().toString(36)}${(counter++).toString(36)}`
+
+export const DEFAULT_INVOCATION = 'શ્રી ગણેશાય નમઃ'
+
+export function emptyDraft(): Draft {
+  return { partyName: '', locality: '', venue: '', mobile: '', invocation: DEFAULT_INVOCATION, notes: '', functions: [] }
+}
+
+export function newFunction(): DraftFunction {
+  return { key: newKey(), date: '', timeOfDayId: null, functionTypeId: null, customTitle: '', persons: '', sections: [] }
+}
+
+export function draftFromOrder(o: Order): Draft {
+  return {
+    partyName: o.partyName,
+    locality: o.locality ?? '',
+    venue: o.venue ?? '',
+    mobile: o.mobile ?? '',
+    invocation: o.invocation ?? '',
+    notes: o.notes ?? '',
+    functions: o.functions.map((f) => ({
+      key: newKey(),
+      date: f.date,
+      timeOfDayId: f.timeOfDayId,
+      functionTypeId: f.functionTypeId,
+      customTitle: f.customTitle ?? '',
+      persons: f.persons,
+      sections: f.sections.map((s) => ({
+        key: newKey(),
+        categoryId: s.categoryId,
+        lines: s.lines.map((l) => ({
+          key: newKey(),
+          itemId: l.itemId,
+          live: l.live,
+          choiceWithPrevious: l.choiceWithPrevious,
+          note: l.note ?? '',
+        })),
+      })),
+    })),
+  }
+}
+
+export function toRequest(d: Draft, version: number | null): OrderRequest {
+  return {
+    partyName: d.partyName.trim(),
+    locality: d.locality,
+    venue: d.venue,
+    mobile: d.mobile.trim(),
+    invocation: d.invocation,
+    notes: d.notes,
+    version,
+    functions: d.functions.map((f) => ({
+      date: f.date,
+      timeOfDayId: f.timeOfDayId,
+      functionTypeId: f.functionTypeId,
+      customTitle: f.customTitle,
+      persons: f.persons === '' ? 0 : f.persons,
+      sections: f.sections.map((s) => ({
+        categoryId: s.categoryId,
+        lines: s.lines.map((l, i) => ({
+          itemId: l.itemId,
+          live: l.live,
+          choiceWithPrevious: i > 0 && l.choiceWithPrevious,
+          note: l.note,
+        })),
+      })),
+    })),
+  }
+}
+
+/** Comparable form (without keys) to know if there are unsaved changes. */
+export function fingerprint(d: Draft): string {
+  return JSON.stringify(toRequest(d, null))
+}
+
+export interface DraftErrors {
+  partyName?: string
+  mobile?: string
+  functions: Record<string, { date?: string; persons?: string }>
+  /** first problem as a sentence key, for the banner */
+  first?: string
+}
+
+/** Checks before saving (same rules as the server). Messages are i18n keys. */
+export function validate(d: Draft): DraftErrors {
+  const e: DraftErrors = { functions: {} }
+  if (!d.partyName.trim()) e.partyName = 'validation.required'
+  for (const f of d.functions) {
+    const fe: { date?: string; persons?: string } = {}
+    if (!f.date) fe.date = 'validation.required'
+    if (f.persons === '' || f.persons < 1) fe.persons = 'order.personsRule'
+    if (fe.date || fe.persons) e.functions[f.key] = fe
+  }
+  if (!/^$|^[0-9]{10}$/.test(d.mobile.trim())) e.mobile = 'validation.mobile'
+  if (e.partyName || e.mobile) e.first = 'order.fixParty'
+  else if (Object.keys(e.functions).length) e.first = 'order.fixFunctions'
+  return e
+}
+
+export const hasErrors = (e: DraftErrors) => !!e.first
