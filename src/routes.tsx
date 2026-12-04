@@ -14,6 +14,7 @@ import { AccountsPage } from '@/features/admin/users/AccountsPage'
 import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
 import { FunctionTypesPage } from '@/features/admin/lookups/FunctionTypesPage'
 import { ItemsPage } from '@/features/admin/items/ItemsPage'
+import { RecipeEditorPage } from '@/features/admin/items/RecipeEditorPage'
 import { TemplatesPage } from '@/features/admin/templates/TemplatesPage'
 import { TemplateEditorPage } from '@/features/admin/templates/TemplateEditorPage'
 
@@ -44,6 +45,7 @@ export const router = createBrowserRouter([
           { index: true, element: <AdminHomePage /> },
           { path: 'categories', element: <CategoriesPage /> },
           { path: 'items', element: <ItemsPage /> },
+          { path: 'items/:itemId/recipe', element: <RecipeEditorPage /> },
           { path: 'function-types', element: <FunctionTypesPage /> },
           { path: 'templates', element: <TemplatesPage /> },
           { path: 'templates/new', element: <TemplateEditorPage /> },

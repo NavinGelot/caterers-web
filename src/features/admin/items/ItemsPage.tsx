@@ -11,9 +11,11 @@ import { apiErrorMessage } from '@/lib/apiError'
 import { cn } from '@/lib/cn'
 import { missingLanguages, pickName } from '@/lib/names'
 import { ItemFormDialog } from './ItemFormDialog'
+import { Link } from 'react-router-dom'
+import { useRecipeSummary } from '@/api/recipes'
 
 /** 'all', 'none' (no category) or a category id */
-type CategoryFilter = 'all' | 'none' | number
+type CategoryFilter = 'all' | 'none' | 'norecipe' | number
 
 type Dialog = { kind: 'add' } | { kind: 'edit'; item: Item } | { kind: 'delete'; item: Item } | null
 
@@ -26,6 +28,7 @@ export function ItemsPage() {
   const lang = i18n.language
   const { data: items, isLoading, isError, refetch } = useItems()
   const { data: categories = [] } = useLookups('categories')
+  const { data: recipes } = useRecipeSummary()
   const update = useUpdateItem()
   const del = useDeleteItem()
   const [query, setQuery] = useState('')
@@ -38,22 +41,28 @@ export function ItemsPage() {
   const categoryById = useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories])
 
   const counts = useMemo(() => {
-    const m = new Map<CategoryFilter, number>([['all', items?.length ?? 0], ['none', 0]])
+    const m = new Map<CategoryFilter, number>([['all', items?.length ?? 0], ['none', 0], ['norecipe', 0]])
     for (const it of items ?? []) {
+      if (!recipes?.has(it.id)) m.set('norecipe', (m.get('norecipe') ?? 0) + 1)
       const k: CategoryFilter = it.categoryId ?? 'none'
       m.set(k, (m.get(k) ?? 0) + 1)
     }
     return m
-  }, [items])
+  }, [items, recipes])
 
   const visible = useMemo(
     () =>
       (items ?? []).filter(
         (it) =>
           itemMatches(it, query) &&
-          (filter === 'all' || (filter === 'none' ? it.categoryId === null : it.categoryId === filter)),
+          (filter === 'all' ||
+            (filter === 'none'
+              ? it.categoryId === null
+              : filter === 'norecipe'
+                ? !recipes?.has(it.id)
+                : it.categoryId === filter)),
       ),
-    [items, query, filter],
+    [items, query, filter, recipes],
   )
 
   const showNotice = (m: string) => {
@@ -122,6 +131,11 @@ export function ItemsPage() {
           <Chip active={filter === 'none'} onClick={() => setFilter('none')}>
             {t('items.noCategory')} <Count n={counts.get('none')} />
           </Chip>
+          {recipes && (
+            <Chip active={filter === 'norecipe'} onClick={() => setFilter('norecipe')}>
+              ⚠ {t('recipe.none')} <Count n={counts.get('norecipe')} />
+            </Chip>
+          )}
         </div>
       </div>
 
@@ -163,6 +177,7 @@ export function ItemsPage() {
                       <th className="px-4 py-2.5 font-semibold">हिन्दी</th>
                       <th className="px-4 py-2.5 font-semibold">English</th>
                       <th className="px-4 py-2.5 font-semibold">{t('items.category')}</th>
+                      <th className="px-4 py-2.5 font-semibold">{t('recipe.title')}</th>
                       <th className="px-4 py-2.5 font-semibold">{t('lookup.shown')}</th>
                       <th className="px-4 py-2.5" />
                     </tr>
@@ -182,6 +197,9 @@ export function ItemsPage() {
                         <td className="px-4 py-2.5 text-label">{it.nameEn ?? '—'}</td>
                         <td className="px-4 py-2.5">
                           <CategoryTag name={categoryName(it.categoryId)} none={it.categoryId === null} />
+                        </td>
+                        <td className="px-4 py-2.5">
+                          <RecipeLink id={it.id} count={recipes?.get(it.id)} />
                         </td>
                         <td className="px-4 py-2.5">
                           <Switch
@@ -234,7 +252,10 @@ export function ItemsPage() {
                         />
                       </div>
                       <div className="flex items-center justify-between gap-2">
-                        <CategoryTag name={categoryName(it.categoryId)} none={it.categoryId === null} />
+                        <div className="flex flex-wrap items-center gap-2">
+                          <CategoryTag name={categoryName(it.categoryId)} none={it.categoryId === null} />
+                          <RecipeLink id={it.id} count={recipes?.get(it.id)} />
+                        </div>
                         <div className="flex gap-1">
                           <Button variant="ghost" onClick={() => setDialog({ kind: 'edit', item: it })}>
                             {t('common.edit')}
@@ -318,6 +339,21 @@ function Chip({
 
 function Count({ n }: { n?: number }) {
   return <span className="ml-0.5 text-xs opacity-75">{n ?? 0}</span>
+}
+
+function RecipeLink({ id, count }: { id: number; count: number | undefined }) {
+  const { t } = useTranslation()
+  return (
+    <Link
+      to={`/admin/items/${id}/recipe`}
+      className={cn(
+        'whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium',
+        count ? 'bg-green-100 text-green-800 hover:bg-green-200' : 'bg-amber-50 text-amber-800 hover:bg-amber-100',
+      )}
+    >
+      {count ? `✓ ${t('recipe.lines', { count })}` : `+ ${t('recipe.add')}`}
+    </Link>
+  )
 }
 
 function LiveTag() {
