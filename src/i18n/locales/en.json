@@ -66,7 +66,10 @@
       "functionTypes": "Function types & times",
       "templates": "Menu templates",
       "constantPages": "Constant pages",
-      "accounts": "Users"
+      "accounts": "Users",
+      "products": "Raw materials",
+      "materialGroups": "Material groups",
+      "suppliers": "Suppliers"
     }
   },
   "users": {
@@ -150,7 +153,12 @@
     "PDF_TOO_MANY_PAGES": "At most 20 pages.",
     "FILE_EMPTY": "Choose a PDF file.",
     "PAGES_IN_USE": "These pages are in use – use another version first.",
-    "PAGES_USED_BY_PDFS": "PDFs already sent use these pages, so they are kept."
+    "PAGES_USED_BY_PDFS": "PDFs already sent use these pages, so they are kept.",
+    "PRODUCT_NAME_TAKEN": "A raw material with this Gujarati name already exists",
+    "SUPPLIER_NAME_TAKEN": "A supplier with this name already exists",
+    "NOT_A_BASE_UNIT": "Choose kg, litre, piece, bunch, bottle, cylinder or packet",
+    "PACK_INCOMPLETE": "Give both the pack and how much is in it",
+    "NOT_A_PACK": "Choose tin, bag, box, crate or can"
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -381,5 +389,62 @@
     "deleteTitle": "Delete these pages?",
     "deleteConfirm": "Delete “{{name}}”? It was never used for a customer PDF.",
     "deleted": "“{{name}}” deleted."
+  },
+  "inventory": {
+    "add": "Add raw material",
+    "addTitle": "Add raw material",
+    "editTitle": "Edit raw material",
+    "pageHint": "Everything recipes are made from, with the rate per unit. Also:",
+    "search": "Search raw materials… ગુજરાતી / हिन्दी / English",
+    "showing": "{{count}} of {{total}} raw materials",
+    "noMatch": "No raw material matches.",
+    "name": "Name",
+    "group": "Group",
+    "noGroup": "No group",
+    "unit": "Unit (counted / weighed in)",
+    "unitHint": "Rate, minimum stock and recipe quantities use this unit. Recipes can also use g / ml / dozen.",
+    "pack": "Bought in (pack)",
+    "noPack": "— loose, by unit —",
+    "packSize": "{{unit}} in one pack",
+    "packHint": "E.g. oil: tin = 15 L, sugar: bag = 50 kg. Used later for the purchase list.",
+    "packSizeNeeded": "How much is in one pack?",
+    "rate": "Rate (₹ per {{unit}})",
+    "rateShort": "Rate",
+    "minStock": "Minimum stock ({{unit}})",
+    "rateFrom": "New rate applies from",
+    "rateFromHint": "Older orders keep the rate of their date.",
+    "rateHistory_one": "Rate history ({{count}})",
+    "rateHistory_other": "Rate history ({{count}})",
+    "from": "from {{date}}",
+    "noRate": "No rate",
+    "badNumber": "Enter a number 0 or more",
+    "supplier": "Supplier",
+    "noSupplier": "— none —",
+    "inUse": "In use",
+    "inUseHint": "Hidden raw materials are not offered in recipes",
+    "inUseToggle": "In use: {{name}}",
+    "added": "“{{name}}” added",
+    "saved": "“{{name}}” saved",
+    "deleted": "“{{name}}” deleted",
+    "nowInUse": "“{{name}}” is in use",
+    "nowHidden": "“{{name}}” is hidden",
+    "deleteTitle": "Delete raw material?",
+    "deleteConfirm": "Delete “{{name}}”? Its rate history is deleted too.",
+    "groupsTitle": "Groups of raw materials",
+    "groupSingular": "group",
+    "groupsHint": "Used to sort raw materials and the purchase list. Drag to change the order."
+  },
+  "supplier": {
+    "add": "Add supplier",
+    "addTitle": "Add supplier",
+    "editTitle": "Edit supplier",
+    "pageHint": "Shops and wholesalers you buy raw materials from. Pick one on a raw material; the purchase list will be grouped by supplier.",
+    "none": "No suppliers yet.",
+    "name": "Name",
+    "address": "Address",
+    "products_one": "{{count}} raw material",
+    "products_other": "{{count}} raw materials",
+    "deleteTitle": "Delete supplier?",
+    "deleteConfirm": "Delete “{{name}}”?"
   }
 }

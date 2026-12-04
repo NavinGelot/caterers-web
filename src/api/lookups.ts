@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from './client'
 
 /** The three small master lists share one API shape. */
-export type LookupKind = 'categories' | 'function-types' | 'times-of-day'
+export type LookupKind = 'categories' | 'function-types' | 'times-of-day' | 'material-groups'
 
 export interface Lookup {
   id: number
