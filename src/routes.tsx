@@ -7,6 +7,9 @@ import { OrdersPage } from '@/features/builder/OrdersPage'
 import { OrderEditorPage } from '@/features/builder/OrderEditorPage'
 import { AdminHomePage } from '@/features/admin/AdminHomePage'
 import { ConstantPagesPage } from '@/features/admin/constantPages/ConstantPagesPage'
+import { ProductsPage } from '@/features/admin/inventory/ProductsPage'
+import { MaterialGroupsPage } from '@/features/admin/inventory/MaterialGroupsPage'
+import { SuppliersPage } from '@/features/admin/inventory/SuppliersPage'
 import { AccountsPage } from '@/features/admin/users/AccountsPage'
 import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
 import { FunctionTypesPage } from '@/features/admin/lookups/FunctionTypesPage'
@@ -45,6 +48,9 @@ export const router = createBrowserRouter([
           { path: 'templates', element: <TemplatesPage /> },
           { path: 'templates/new', element: <TemplateEditorPage /> },
           { path: 'templates/:templateId', element: <TemplateEditorPage /> },
+          { path: 'products', element: <ProductsPage /> },
+          { path: 'material-groups', element: <MaterialGroupsPage /> },
+          { path: 'suppliers', element: <SuppliersPage /> },
           { path: 'constant-pages', element: <ConstantPagesPage /> },
           { path: 'accounts', element: <AccountsPage /> },
         ],

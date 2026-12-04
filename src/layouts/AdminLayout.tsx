@@ -9,6 +9,9 @@ const NAV = [
   { to: '/admin/items', key: 'admin.nav.items' },
   { to: '/admin/function-types', key: 'admin.nav.functionTypes' },
   { to: '/admin/templates', key: 'admin.nav.templates' },
+  { to: '/admin/products', key: 'admin.nav.products' },
+  { to: '/admin/material-groups', key: 'admin.nav.materialGroups' },
+  { to: '/admin/suppliers', key: 'admin.nav.suppliers' },
   { to: '/admin/constant-pages', key: 'admin.nav.constantPages' },
   { to: '/admin/accounts', key: 'admin.nav.accounts' },
 ]
