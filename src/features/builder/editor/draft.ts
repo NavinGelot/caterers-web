@@ -131,7 +131,7 @@ export function fingerprint(d: Draft): string {
 export interface DraftErrors {
   partyName?: string
   mobile?: string
-  functions: Record<string, { date?: string; persons?: string }>
+  functions: Record<string, { date?: string; persons?: string; dishes?: string }>
   /** first problem as a sentence key, for the banner */
   first?: string
 }
@@ -141,10 +141,11 @@ export function validate(d: Draft): DraftErrors {
   const e: DraftErrors = { functions: {} }
   if (!d.partyName.trim()) e.partyName = 'validation.required'
   for (const f of d.functions) {
-    const fe: { date?: string; persons?: string } = {}
+    const fe: { date?: string; persons?: string; dishes?: string } = {}
     if (!f.date) fe.date = 'validation.required'
     if (f.persons === '' || f.persons < 1) fe.persons = 'order.personsRule'
-    if (fe.date || fe.persons) e.functions[f.key] = fe
+    if (!f.sections.some((s) => s.lines.length > 0)) fe.dishes = 'order.needsDish'
+    if (fe.date || fe.persons || fe.dishes) e.functions[f.key] = fe
   }
   if (!/^$|^[0-9]{10}$/.test(d.mobile.trim())) e.mobile = 'validation.mobile'
   if (e.partyName || e.mobile) e.first = 'order.fixParty'

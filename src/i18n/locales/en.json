@@ -138,7 +138,8 @@
     "ITEM_NOT_FOUND": "A dish on this order no longer exists – reload the page",
     "BAD_REQUEST_BODY": "Something went wrong. Please try again.",
     "TEMPLATE_NAME_TAKEN": "A template with this name already exists",
-    "TEMPLATE_NOT_FOUND": "This template no longer exists"
+    "TEMPLATE_NOT_FOUND": "This template no longer exists",
+    "FUNCTION_NEEDS_DISH": "Each function needs at least one dish."
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -251,7 +252,7 @@
     "saved": "Order {{no}} saved",
     "reload": "Reload order",
     "fixParty": "Please fill in the party name (and a 10-digit mobile, if given).",
-    "fixFunctions": "Each function needs a date and number of persons.",
+    "fixFunctions": "Each function needs a date, number of persons and at least one dish.",
     "leaveTitle": "Leave without saving?",
     "leaveMessage": "Your changes to this order are not saved yet.",
     "leave": "Leave",
@@ -278,7 +279,14 @@
       "refreshHint": "Replace both with fresh suggestions from what you typed"
     },
     "dishCount_one": "{{count}} dish",
-    "dishCount_other": "{{count}} dishes"
+    "dishCount_other": "{{count}} dishes",
+    "needsDish": "Add at least one dish",
+    "repeatedDish_one": "Added twice in this function: {{names}}",
+    "repeatedDish_other": "Added twice in this function: {{names}}",
+    "fromDate": "Function from",
+    "toDate": "to",
+    "upcoming": "Upcoming",
+    "clearDates": "Clear dates"
   },
   "template": {
     "add": "Add template",
