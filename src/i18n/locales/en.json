@@ -139,7 +139,10 @@
     "BAD_REQUEST_BODY": "Something went wrong. Please try again.",
     "TEMPLATE_NAME_TAKEN": "A template with this name already exists",
     "TEMPLATE_NOT_FOUND": "This template no longer exists",
-    "FUNCTION_NEEDS_DISH": "Each function needs at least one dish."
+    "FUNCTION_NEEDS_DISH": "Each function needs at least one dish.",
+    "PDF_SERVICE_UNAVAILABLE": "The PDF service is not available right now – try again in a minute.",
+    "PDF_NOT_FOUND": "This PDF no longer exists.",
+    "BAD_LANGUAGE": "Unknown language."
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -322,5 +325,25 @@
     "saveTitle": "Save as template",
     "saveHint": "Saves this function's categories and dishes (with occasion and time). Date and persons are not saved.",
     "savedFromOrder": "Saved as template “{{name}}”. It is now offered under “Use template”, and can be changed in Admin → Menu templates."
+  },
+  "pdf": {
+    "title": "Download PDF",
+    "language": "Menu pages in",
+    "fixedPagesNote": "The 3 front pages and 2 back pages are the same Gujarati pages in every language.",
+    "download": "Download PDF",
+    "making": "Making the PDF…",
+    "willSave": "Your changes will be saved first.",
+    "saveFailed": "The order could not be saved – fix the problem shown at the top, then try again.",
+    "done": "Downloaded {{name}}",
+    "history": "PDFs made earlier",
+    "noHistory": "None yet.",
+    "again": "Again",
+    "downloadAgain": "Download {{name}} again",
+    "pages_one": "{{count}} page",
+    "pages_other": "{{count}} pages",
+    "missingTitle_one": "{{count}} name has no translation and will print in Gujarati:",
+    "missingTitle_other": "{{count}} names have no translation and will print in Gujarati:",
+    "missingHint": "Add the translation in Admin (Dishes / Categories / Function types) if you want it in this language.",
+    "saveFirst": "Save the order first"
   }
 }

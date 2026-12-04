@@ -29,6 +29,7 @@ import {
   type PartyTextField,
 } from './editor/draft'
 import { TranslatedField } from '@/components/TranslatedField'
+import { PdfDialog } from './editor/PdfDialog'
 import { FunctionCard } from './editor/FunctionCard'
 import { reducer } from './editor/reducer'
 import { useDragSensors } from './editor/dnd'
@@ -58,6 +59,7 @@ export function OrderEditorPage() {
   const [banner, setBanner] = useState<{ kind: 'ok' | 'error' | 'conflict'; text: string } | null>(null)
   const [pdfLang, setPdfLang] = useState<PdfLanguage>('gu')
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [pdfOpen, setPdfOpen] = useState(false)
   const [removeFn, setRemoveFn] = useState<string | null>(null)
   const sensors = useDragSensors()
   /** set right after a successful save, so moving to the new order's address isn't blocked */
@@ -91,7 +93,7 @@ export function OrderEditorPage() {
     if (hasErrors(e)) {
       setErrors(e)
       setBanner({ kind: 'error', text: t(e.first!) })
-      return
+      return false
     }
     setErrors(null)
     try {
@@ -105,9 +107,11 @@ export function OrderEditorPage() {
         justSaved.current = true
         navigate(`/app/orders/${saved.id}`, { replace: true })
       }
+      return true
     } catch (err) {
       if (apiErrorCode(err) === 'ORDER_CHANGED') setBanner({ kind: 'conflict', text: t('errors.ORDER_CHANGED') })
       else setBanner({ kind: 'error', text: apiErrorMessage(err, t) })
+      return false
     }
   }, [draft, order, save, create, navigate, t])
 
@@ -232,6 +236,14 @@ export function OrderEditorPage() {
         <Button onClick={() => void doSave()} disabled={saving || (!dirty && !!order)} title="Ctrl+S">
           {saving ? t('order.saving') : t('common.save')}
         </Button>
+        <Button
+          variant="secondary"
+          onClick={() => setPdfOpen(true)}
+          disabled={!order || !data.ready}
+          title={order ? t('pdf.title') : t('pdf.saveFirst')}
+        >
+          ⬇ PDF
+        </Button>
       </div>
 
       {banner && (
@@ -328,6 +340,18 @@ export function OrderEditorPage() {
         <MobilePreviewSheet open={previewOpen} onOpen={() => setPreviewOpen(true)} onClose={() => setPreviewOpen(false)}>
           <PreviewSidebar lang={pdfLang} onLangChange={setPdfLang} draft={draft} data={data} hideTitle />
         </MobilePreviewSheet>
+      )}
+
+      {pdfOpen && order && (
+        <PdfDialog
+          orderId={order.id}
+          draft={draft}
+          data={data}
+          initialLang={pdfLang}
+          dirty={dirty}
+          save={doSave}
+          onClose={() => setPdfOpen(false)}
+        />
       )}
 
       <ConfirmDialog
