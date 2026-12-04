@@ -16,11 +16,11 @@ const NAV = [
 export function AdminLayout() {
   const { t } = useTranslation()
   return (
-    <div className="min-h-full flex flex-col bg-gold-100/40">
+    <div className="theme-admin min-h-full flex flex-col bg-page">
       <TopBar area="admin" />
 
       {/* Phone / small tablet: horizontally scrollable pills */}
-      <nav className="sticky top-[3.875rem] z-20 overflow-x-auto border-b border-gold-500/30 bg-cream-25 md:hidden">
+      <nav className="sticky top-[3.75rem] z-20 overflow-x-auto border-b border-surface-border bg-surface md:hidden">
         <div className="flex w-max gap-1.5 px-3 py-2">
           {NAV.map((n) => (
             <NavLink
@@ -31,8 +31,8 @@ export function AdminLayout() {
                 cn(
                   'whitespace-nowrap rounded-full px-3 py-1.5 text-sm transition-colors',
                   isActive
-                    ? 'bg-maroon-900 text-cream-50 font-medium'
-                    : 'bg-maroon-50 text-maroon-900',
+                    ? 'bg-brand text-on-brand font-medium'
+                    : 'bg-brand-soft text-brand',
                 )
               }
             >
@@ -44,7 +44,7 @@ export function AdminLayout() {
 
       <div className="mx-auto flex w-full max-w-screen-2xl flex-1">
         {/* Desktop sidebar */}
-        <aside className="hidden w-60 shrink-0 border-r border-gold-500/30 bg-cream-25 py-4 md:block">
+        <aside className="hidden w-60 shrink-0 border-r border-surface-border bg-surface py-4 md:block">
           <nav className="flex flex-col gap-0.5 px-2">
             {NAV.map((n) => (
               <NavLink
@@ -55,8 +55,8 @@ export function AdminLayout() {
                   cn(
                     'rounded-lg px-3 py-2 text-sm transition-colors',
                     isActive
-                      ? 'bg-maroon-900 text-cream-50 font-medium'
-                      : 'text-brown-800 hover:bg-maroon-50',
+                      ? 'bg-brand text-on-brand font-medium'
+                      : 'text-label hover:bg-brand-soft',
                   )
                 }
               >

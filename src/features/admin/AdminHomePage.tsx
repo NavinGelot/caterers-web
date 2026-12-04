@@ -17,12 +17,12 @@ export function AdminHomePage() {
   return (
     <>
       <PageHeader title={t('admin.title')} />
-      <p className="mb-6 text-brown-800/80">{t('admin.welcome')}</p>
+      <p className="mb-6 text-muted">{t('admin.welcome')}</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {TILES.map((tile) => (
           <Link key={tile.to} to={tile.to}>
-            <Card className="transition hover:border-maroon-700/50 hover:shadow-md">
-              <div className="text-maroon-700 font-semibold">➜ {t(tile.key)}</div>
+            <Card className="transition hover:border-brand/50 hover:shadow-md">
+              <div className="text-brand-strong font-semibold">➜ {t(tile.key)}</div>
             </Card>
           </Link>
         ))}

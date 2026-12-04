@@ -29,6 +29,13 @@ export const tokenStore = {
       /* ignore */
     }
   },
+  setUser(user: StoredUser) {
+    try {
+      localStorage.setItem(USER_KEY, JSON.stringify(user))
+    } catch {
+      /* ignore */
+    }
+  },
   clear() {
     try {
       localStorage.removeItem(KEY)
