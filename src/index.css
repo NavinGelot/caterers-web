@@ -22,9 +22,55 @@
   --font-brand: "Cinzel", Georgia, serif;
 }
 
+/*
+ * Theme roles. Components use these (bg-brand, text-brand-strong, bg-page, ...) instead of
+ * fixed colours, so one class switches the whole area:
+ *   default        → Menu Builder: maroon + gold on cream (matches the PDF)
+ *   .theme-admin   → Admin: navy (the PDF's item colour) + gold on pale blue-grey
+ * The PDF preview keeps its fixed maroon colours in both.
+ */
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-on-brand: var(--on-brand);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-label: var(--label);
+  --color-muted: var(--muted);
+}
+
+:root {
+  --brand: #6F0E0F;
+  --brand-hover: #8D171A;
+  --brand-strong: #98191C;
+  --brand-soft: #F6E7E7;
+  --on-brand: #F8F0E8;
+  --page: #F8F0E8;
+  --surface: #FDFAF6;
+  --surface-border: #EEDDBD;
+  --label: #532E0E;
+  --muted: #7B6656;
+}
+
+.theme-admin {
+  --brand: #2E3092;
+  --brand-hover: #3B3FB0;
+  --brand-strong: #2E3092;
+  --brand-soft: #E7E8F6;
+  --on-brand: #FFFFFF;
+  --page: #EEF1F7;
+  --surface: #FFFFFF;
+  --surface-border: #D6DBEA;
+  --label: #353A5C;
+  --muted: #646B8A;
+}
+
 @layer base {
   html, body, #root { height: 100%; }
-  body { @apply bg-cream-50 text-ink-900 font-sans antialiased; }
+  body { @apply bg-page text-ink-900 font-sans antialiased; }
   /* When the UI language is Gujarati / Hindi, prefer the matching font */
   html[lang="gu"] body { font-family: var(--font-gu); }
   html[lang="hi"] body { font-family: var(--font-hi); }

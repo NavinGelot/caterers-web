@@ -7,6 +7,7 @@ import { OrdersPage } from '@/features/builder/OrdersPage'
 import { OrderEditorPage } from '@/features/builder/OrderEditorPage'
 import { AdminHomePage } from '@/features/admin/AdminHomePage'
 import { ComingSoonPage } from '@/features/admin/ComingSoonPage'
+import { AccountsPage } from '@/features/admin/users/AccountsPage'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -38,7 +39,7 @@ export const router = createBrowserRouter([
           { path: 'function-types', element: <ComingSoonPage titleKey="admin.nav.functionTypes" /> },
           { path: 'templates', element: <ComingSoonPage titleKey="admin.nav.templates" /> },
           { path: 'constant-pages', element: <ComingSoonPage titleKey="admin.nav.constantPages" /> },
-          { path: 'accounts', element: <ComingSoonPage titleKey="admin.nav.accounts" /> },
+          { path: 'accounts', element: <AccountsPage /> },
         ],
       },
     ],

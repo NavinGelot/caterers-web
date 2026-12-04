@@ -7,6 +7,8 @@ interface AuthState {
   isAuthenticated: boolean
   login: (username: string, password: string) => Promise<void>
   logout: () => void
+  /** Keep the top bar in sync after the user renames themself */
+  updateName: (name: string) => void
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -42,9 +44,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }, [])
 
+  const updateName = useCallback((name: string) => {
+    const u = { name }
+    tokenStore.setUser(u)
+    setUser(u)
+  }, [])
+
   const value = useMemo(
-    () => ({ user, isAuthenticated: user !== null, login, logout }),
-    [user, login, logout],
+    () => ({ user, isAuthenticated: user !== null, login, logout, updateName }),
+    [user, login, logout, updateName],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

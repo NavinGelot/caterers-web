@@ -11,7 +11,11 @@
     "comingSoonText": "This screen will be built in the next chunk.",
     "language": "Language",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "edit": "Edit",
+    "delete": "Delete",
+    "loading": "Loading…",
+    "retry": "Try again"
   },
   "area": {
     "builder": "Menu Builder",
@@ -61,7 +65,65 @@
       "functionTypes": "Function types",
       "templates": "Menu templates",
       "constantPages": "Constant pages",
-      "accounts": "Accounts"
+      "accounts": "Users"
     }
+  },
+  "users": {
+    "title": "Users",
+    "hint": "Every user can add, edit and delete users. 🔒 Protected users cannot be deleted until protection is switched off.",
+    "add": "Add user",
+    "addTitle": "Add user",
+    "editTitle": "Edit user",
+    "name": "Name",
+    "username": "Username",
+    "usernameHint": "Used to log in. Letters, digits, dot, dash, underscore.",
+    "mobile": "Mobile",
+    "mobileOptional": "Mobile (optional, can be used to log in)",
+    "password": "Password",
+    "newPassword": "New password",
+    "protected": "Protected",
+    "protectToggle": "Protect {{name}} from deletion",
+    "actions": "Actions",
+    "you": "You",
+    "resetPassword": "Reset password",
+    "resetTitle": "Reset password – {{name}}",
+    "resetHint": "Set a new password and tell the user. Their old password stops working.",
+    "deleteTitle": "Delete user",
+    "deleteConfirm": "Delete {{name}}? They will no longer be able to log in. Their name stays on orders they created.",
+    "cantDeleteSelf": "You cannot delete yourself.",
+    "cantDeleteProtected": "Protected – switch protection off to delete.",
+    "added": "{{name}} added.",
+    "saved": "{{name}} saved.",
+    "deleted": "{{name}} deleted.",
+    "passwordReset": "Password of {{name}} changed.",
+    "nowProtected": "{{name}} is now protected 🔒",
+    "nowUnprotected": "Protection removed for {{name}}"
+  },
+  "account": {
+    "changePassword": "Change my password",
+    "currentPassword": "Current password",
+    "confirmPassword": "Repeat new password",
+    "passwordChanged": "Your password has been changed."
+  },
+  "validation": {
+    "required": "Required",
+    "tooLong": "Too long",
+    "username": "3–60 characters: letters, digits, . - _",
+    "mobile": "10 digits, or leave empty",
+    "password": "At least 6 characters",
+    "passwordsDontMatch": "Passwords do not match"
+  },
+  "errors": {
+    "USERNAME_TAKEN": "This username is already in use",
+    "MOBILE_TAKEN": "This mobile number is already in use",
+    "CANNOT_DELETE_SELF": "You cannot delete your own account",
+    "USER_DELETE_LOCKED": "This user is protected. Switch protection off first.",
+    "LAST_USER": "At least one user must remain",
+    "WRONG_CURRENT_PASSWORD": "Current password is not correct",
+    "USER_NOT_FOUND": "This user no longer exists",
+    "VALIDATION": "Please check the highlighted fields",
+    "CONFLICT": "This value is already in use",
+    "NETWORK": "Cannot reach the server. Check the connection and try again.",
+    "GENERIC": "Something went wrong. Please try again."
   }
 }

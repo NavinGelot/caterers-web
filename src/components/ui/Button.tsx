@@ -1,13 +1,15 @@
 import type { ButtonHTMLAttributes } from 'react'
 import { cn } from '@/lib/cn'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'gold'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'gold' | 'danger' | 'dangerGhost'
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-maroon-900 text-cream-50 hover:bg-maroon-600',
-  secondary: 'bg-cream-25 text-maroon-900 border border-maroon-900/30 hover:bg-maroon-50',
-  ghost: 'text-maroon-900 hover:bg-maroon-50',
-  gold: 'border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-maroon-900',
+  primary: 'bg-brand text-on-brand hover:bg-brand-hover',
+  secondary: 'bg-surface text-brand border border-brand/30 hover:bg-brand-soft',
+  ghost: 'text-brand hover:bg-brand-soft',
+  gold: 'border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-brand',
+  danger: 'bg-red-600 text-white hover:bg-red-700',
+  dangerGhost: 'text-red-600 hover:bg-red-50',
 }
 
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {

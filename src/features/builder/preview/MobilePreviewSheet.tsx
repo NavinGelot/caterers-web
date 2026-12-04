@@ -38,7 +38,7 @@ export function MobilePreviewSheet({
           type="button"
           data-testid="open-preview"
           onClick={onOpen}
-          className="fixed bottom-5 right-4 z-30 flex items-center gap-2 rounded-full bg-maroon-900 px-5 py-3 text-sm font-semibold text-cream-50 shadow-lg ring-2 ring-gold-500"
+          className="fixed bottom-5 right-4 z-30 flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-on-brand shadow-lg ring-2 ring-gold-500"
         >
           👁 {t('builder.editor.showPreview')}
         </button>
@@ -50,7 +50,7 @@ export function MobilePreviewSheet({
           aria-modal="true"
           className="fixed inset-0 z-40 flex flex-col bg-cream-50"
         >
-          <div className="flex items-center justify-between bg-maroon-900 px-3 py-2.5">
+          <div className="flex items-center justify-between bg-brand px-3 py-2.5">
             <span className="text-sm font-semibold text-cream-50">
               {t('builder.editor.preview')}
             </span>
