@@ -8,6 +8,8 @@ import { OrderEditorPage } from '@/features/builder/OrderEditorPage'
 import { AdminHomePage } from '@/features/admin/AdminHomePage'
 import { ComingSoonPage } from '@/features/admin/ComingSoonPage'
 import { AccountsPage } from '@/features/admin/users/AccountsPage'
+import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
+import { FunctionTypesPage } from '@/features/admin/lookups/FunctionTypesPage'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -34,9 +36,9 @@ export const router = createBrowserRouter([
         element: <AdminLayout />,
         children: [
           { index: true, element: <AdminHomePage /> },
-          { path: 'categories', element: <ComingSoonPage titleKey="admin.nav.categories" /> },
+          { path: 'categories', element: <CategoriesPage /> },
           { path: 'items', element: <ComingSoonPage titleKey="admin.nav.items" /> },
-          { path: 'function-types', element: <ComingSoonPage titleKey="admin.nav.functionTypes" /> },
+          { path: 'function-types', element: <FunctionTypesPage /> },
           { path: 'templates', element: <ComingSoonPage titleKey="admin.nav.templates" /> },
           { path: 'constant-pages', element: <ComingSoonPage titleKey="admin.nav.constantPages" /> },
           { path: 'accounts', element: <AccountsPage /> },
