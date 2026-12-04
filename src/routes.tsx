@@ -11,6 +11,8 @@ import { AccountsPage } from '@/features/admin/users/AccountsPage'
 import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
 import { FunctionTypesPage } from '@/features/admin/lookups/FunctionTypesPage'
 import { ItemsPage } from '@/features/admin/items/ItemsPage'
+import { TemplatesPage } from '@/features/admin/templates/TemplatesPage'
+import { TemplateEditorPage } from '@/features/admin/templates/TemplateEditorPage'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -40,7 +42,9 @@ export const router = createBrowserRouter([
           { path: 'categories', element: <CategoriesPage /> },
           { path: 'items', element: <ItemsPage /> },
           { path: 'function-types', element: <FunctionTypesPage /> },
-          { path: 'templates', element: <ComingSoonPage titleKey="admin.nav.templates" /> },
+          { path: 'templates', element: <TemplatesPage /> },
+          { path: 'templates/new', element: <TemplateEditorPage /> },
+          { path: 'templates/:templateId', element: <TemplateEditorPage /> },
           { path: 'constant-pages', element: <ComingSoonPage titleKey="admin.nav.constantPages" /> },
           { path: 'accounts', element: <AccountsPage /> },
         ],

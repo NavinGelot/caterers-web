@@ -8,6 +8,7 @@ import {
   type DraftSection,
   type PartyTextField,
 } from './draft'
+import { mergeSections } from './templateSections'
 
 type PartyField = 'partyName' | 'locality' | 'venue' | 'mobile' | 'invocation' | 'notes'
 type FunctionField = Partial<Pick<DraftFunction, 'date' | 'timeOfDayId' | 'functionTypeId' | 'customTitle' | 'persons'>>
@@ -22,6 +23,14 @@ export type Action =
   | { type: 'copyFunction'; fn: string }
   | { type: 'moveFunction'; from: string; to: string }
   | { type: 'shiftFunction'; fn: string; by: -1 | 1 }
+  | {
+      type: 'applyTemplate'
+      fn: string
+      sections: DraftSection[]
+      mode: 'replace' | 'add'
+      functionTypeId: number | null
+      timeOfDayId: number | null
+    }
   | { type: 'addSection'; fn: string; categoryId: number | null }
   | { type: 'setSectionCategory'; fn: string; section: string; categoryId: number | null }
   | { type: 'removeSection'; fn: string; section: string }
@@ -92,6 +101,14 @@ export function reducer(d: Draft, a: Action): Draft {
       if (i < 0 || j < 0 || j >= d.functions.length) return d
       return { ...d, functions: arrayMove(d.functions, i, j) }
     }
+    case 'applyTemplate':
+      // occasion / time from the template only fill empty fields – never change what was chosen
+      return mapFn(d, a.fn, (fn) => ({
+        ...fn,
+        functionTypeId: fn.functionTypeId ?? a.functionTypeId,
+        timeOfDayId: fn.timeOfDayId ?? a.timeOfDayId,
+        sections: a.mode === 'replace' ? a.sections : mergeSections(fn.sections, a.sections),
+      }))
     case 'addSection':
       return mapFn(d, a.fn, (fn) => ({
         ...fn,
