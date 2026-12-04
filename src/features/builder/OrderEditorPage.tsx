@@ -6,12 +6,14 @@ import { Card } from '@/components/ui/Card'
 import { PageHeader } from '@/components/ui/PageHeader'
 import { TextField } from '@/components/ui/TextField'
 import { PreviewSidebar } from './preview/PreviewSidebar'
+import { MobilePreviewSheet } from './preview/MobilePreviewSheet'
 import type { PartyPreview, PdfLanguage } from './preview/types'
 
 export function OrderEditorPage() {
   const { t } = useTranslation()
   const { orderId } = useParams()
   const [pdfLang, setPdfLang] = useState<PdfLanguage>('gu')
+  const [previewOpen, setPreviewOpen] = useState(false)
 
   const { register, control } = useForm<PartyPreview>({
     defaultValues: { partyName: '', locality: '', venue: '' },
@@ -40,9 +42,20 @@ export function OrderEditorPage() {
           </Card>
         </div>
 
-        {/* Right: live preview */}
-        <PreviewSidebar lang={pdfLang} onLangChange={setPdfLang} party={party} />
+        {/* Right: live preview (desktop) */}
+        <div className="hidden lg:block">
+          <PreviewSidebar lang={pdfLang} onLangChange={setPdfLang} party={party} />
+        </div>
       </div>
+
+      {/* Phone / tablet: floating button + full-screen preview */}
+      <MobilePreviewSheet
+        open={previewOpen}
+        onOpen={() => setPreviewOpen(true)}
+        onClose={() => setPreviewOpen(false)}
+      >
+        <PreviewSidebar lang={pdfLang} onLangChange={setPdfLang} party={party} hideTitle />
+      </MobilePreviewSheet>
     </>
   )
 }

@@ -9,7 +9,9 @@
     "logout": "लॉगआउट",
     "comingSoon": "जल्द आ रहा है",
     "comingSoonText": "यह स्क्रीन अगले चरण में बनाई जाएगी।",
-    "language": "भाषा"
+    "language": "भाषा",
+    "menu": "मेनू",
+    "close": "बंद करें"
   },
   "area": {
     "builder": "मेनू बिल्डर",
@@ -45,7 +47,8 @@
       "functions": "कार्यक्रम",
       "functionsHint": "कार्यक्रम, श्रेणियाँ और व्यंजन चरण 3 में जोड़े जाएँगे।",
       "preview": "पूर्वावलोकन",
-      "previewLang": "PDF भाषा"
+      "previewLang": "PDF भाषा",
+      "showPreview": "पूर्वावलोकन"
     }
   },
   "admin": {

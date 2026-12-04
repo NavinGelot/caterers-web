@@ -9,7 +9,9 @@
     "logout": "લૉગઆઉટ",
     "comingSoon": "ટૂંક સમયમાં",
     "comingSoonText": "આ સ્ક્રીન આગળના તબક્કામાં બનાવવામાં આવશે.",
-    "language": "ભાષા"
+    "language": "ભાષા",
+    "menu": "મેનુ",
+    "close": "બંધ કરો"
   },
   "area": {
     "builder": "મેનુ બિલ્ડર",
@@ -45,7 +47,8 @@
       "functions": "પ્રસંગો",
       "functionsHint": "પ્રસંગો, કેટેગરી અને વાનગીઓ તબક્કા ૩ માં ઉમેરાશે.",
       "preview": "પૂર્વાવલોકન",
-      "previewLang": "PDF ભાષા"
+      "previewLang": "PDF ભાષા",
+      "showPreview": "પૂર્વાવલોકન"
     }
   },
   "admin": {

@@ -9,7 +9,9 @@
     "logout": "Logout",
     "comingSoon": "Coming soon",
     "comingSoonText": "This screen will be built in the next chunk.",
-    "language": "Language"
+    "language": "Language",
+    "menu": "Menu",
+    "close": "Close"
   },
   "area": {
     "builder": "Menu Builder",
@@ -45,7 +47,8 @@
       "functions": "Functions",
       "functionsHint": "Functions, categories and items will be added here in Chunk 3.",
       "preview": "Preview",
-      "previewLang": "PDF language"
+      "previewLang": "PDF language",
+      "showPreview": "Preview"
     }
   },
   "admin": {
