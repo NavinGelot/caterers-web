@@ -101,11 +101,16 @@ export interface OrderRequest {
 const LIST = ['orders']
 const one = (id: number) => ['orders', id]
 
-export function useOrders(q: string, status: OrderStatus | null) {
+/** Orders list. {@code from} / {@code to} (yyyy-MM-dd, '' = open) keep orders with a function in that range. */
+export function useOrders(q: string, status: OrderStatus | null, from = '', to = '') {
   return useQuery({
-    queryKey: [...LIST, { q, status }],
+    queryKey: [...LIST, { q, status, from, to }],
     queryFn: async () =>
-      (await api.get<OrderSummary[]>('/orders', { params: { q: q || undefined, status: status ?? undefined } })).data,
+      (
+        await api.get<OrderSummary[]>('/orders', {
+          params: { q: q || undefined, status: status ?? undefined, from: from || undefined, to: to || undefined },
+        })
+      ).data,
   })
 }
 

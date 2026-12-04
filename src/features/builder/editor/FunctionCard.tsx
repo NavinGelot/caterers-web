@@ -17,7 +17,7 @@ interface Props {
   /** number of functions, to disable ↓ on the last one */
   count: number
   data: MenuData
-  errors?: { date?: string; persons?: string }
+  errors?: { date?: string; persons?: string; dishes?: string }
   dispatch: Dispatch<Action>
   onRemove: () => void
 }
@@ -39,6 +39,14 @@ export function FunctionCard({ fn, index, count, data, errors, dispatch, onRemov
     dispatch({ type: 'updateFunction', fn: fn.key, patch })
 
   const dishCount = fn.sections.reduce((n, s) => n + s.lines.length, 0)
+  // same dish more than once in this function (e.g. under two categories) – allowed, but probably a mistake
+  const seen = new Set<number>()
+  const repeated = new Set<number>()
+  for (const s of fn.sections) for (const l of s.lines) (seen.has(l.itemId) ? repeated : seen).add(l.itemId)
+  const repeatedNames = [...repeated].map((id) => {
+    const item = data.itemById.get(id)
+    return item ? pickName(item, lang) : `#${id}`
+  })
   const time = fn.timeOfDayId !== null ? data.timeById.get(fn.timeOfDayId) : undefined
   const type = fn.functionTypeId !== null ? data.typeById.get(fn.functionTypeId) : undefined
   const title = fn.customTitle || (type ? pickName(type, lang) : '')
@@ -233,6 +241,12 @@ export function FunctionCard({ fn, index, count, data, errors, dispatch, onRemov
               </>
             }
           />
+          {errors?.dishes && <p className="text-xs text-red-600">{t(errors.dishes)}</p>}
+          {repeatedNames.length > 0 && (
+            <p role="status" className="rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-800">
+              ⚠ {t('order.repeatedDish', { names: repeatedNames.join(', '), count: repeatedNames.length })}
+            </p>
+          )}
         </div>
       )}
       {templateDialog === 'use' && (

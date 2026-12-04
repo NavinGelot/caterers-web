@@ -25,7 +25,13 @@ export function OrdersPage() {
   const [query, setQuery] = useState('')
   const deferredQuery = useDeferredValue(query)
   const [status, setStatus] = useState<OrderStatus | null>(null)
-  const { data: orders, isLoading, isError, refetch } = useOrders(deferredQuery, status)
+  const [from, setFrom] = useState('')
+  const [to, setTo] = useState('')
+  // a "to" before "from" would match nothing – treat it as the same day
+  const effectiveTo = from && to && to < from ? from : to
+  const { data: orders, isLoading, isError, refetch } = useOrders(deferredQuery, status, from, effectiveTo)
+  const now = new Date()
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
   const duplicate = useDuplicateOrder()
   const del = useDeleteOrder()
   const [toDelete, setToDelete] = useState<OrderSummary | null>(null)
@@ -61,6 +67,53 @@ export function OrdersPage() {
           aria-label={t('order.searchPlaceholder')}
           className="w-full rounded-lg border border-label/20 bg-white px-3 py-2.5 text-base outline-none focus:border-brand-strong focus:ring-2 focus:ring-brand-strong/15 sm:text-sm"
         />
+        <div className="flex flex-wrap items-end gap-2">
+          <label className="space-y-1">
+            <span className="block text-xs font-medium text-label">{t('order.fromDate')}</span>
+            <input
+              type="date"
+              value={from}
+              onChange={(e) => setFrom(e.target.value)}
+              className="rounded-lg border border-label/20 bg-white px-3 py-2 text-base outline-none focus:border-brand-strong focus:ring-2 focus:ring-brand-strong/15 sm:text-sm"
+            />
+          </label>
+          <label className="space-y-1">
+            <span className="block text-xs font-medium text-label">{t('order.toDate')}</span>
+            <input
+              type="date"
+              value={to}
+              min={from || undefined}
+              onChange={(e) => setTo(e.target.value)}
+              className="rounded-lg border border-label/20 bg-white px-3 py-2 text-base outline-none focus:border-brand-strong focus:ring-2 focus:ring-brand-strong/15 sm:text-sm"
+            />
+          </label>
+          <button
+            type="button"
+            aria-pressed={from === today && !to}
+            onClick={() => {
+              setFrom(today)
+              setTo('')
+            }}
+            className={cn(
+              'rounded-full px-3 py-1.5 text-sm',
+              from === today && !to ? 'bg-brand text-on-brand font-medium' : 'bg-brand-soft text-brand',
+            )}
+          >
+            {t('order.upcoming')}
+          </button>
+          {(from || to) && (
+            <button
+              type="button"
+              onClick={() => {
+                setFrom('')
+                setTo('')
+              }}
+              className="rounded-md px-2 py-1.5 text-sm text-muted hover:bg-brand-soft"
+            >
+              ✕ {t('order.clearDates')}
+            </button>
+          )}
+        </div>
         <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
           {[null, ...ORDER_STATUSES].map((s) => (
             <button
@@ -92,7 +145,7 @@ export function OrdersPage() {
 
       {orders && orders.length === 0 && (
         <Card className="py-12 text-center">
-          <p className="text-muted">{query || status ? t('order.noMatch') : t('builder.orders.empty')}</p>
+          <p className="text-muted">{query || status || from || to ? t('order.noMatch') : t('builder.orders.empty')}</p>
         </Card>
       )}
 
