@@ -6,6 +6,7 @@ import {
   type DraftFunction,
   type DraftLine,
   type DraftSection,
+  type PartyTextField,
 } from './draft'
 
 type PartyField = 'partyName' | 'locality' | 'venue' | 'mobile' | 'invocation' | 'notes'
@@ -14,6 +15,7 @@ type FunctionField = Partial<Pick<DraftFunction, 'date' | 'timeOfDayId' | 'funct
 export type Action =
   | { type: 'load'; draft: Draft }
   | { type: 'party'; field: PartyField; value: string }
+  | { type: 'partyText'; lang: 'gu' | 'hi'; field: PartyTextField; value: string }
   | { type: 'addFunction' }
   | { type: 'updateFunction'; fn: string; patch: FunctionField }
   | { type: 'removeFunction'; fn: string }
@@ -64,6 +66,8 @@ export function reducer(d: Draft, a: Action): Draft {
       return a.draft
     case 'party':
       return { ...d, [a.field]: a.value }
+    case 'partyText':
+      return { ...d, [a.lang]: { ...d[a.lang], [a.field]: a.value } }
     case 'addFunction': {
       // a new function starts on the same date as the last one – most weddings run over a few days
       const last = d.functions.at(-1)

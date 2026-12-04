@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { Switch } from '@/components/ui/Switch'
 import { TextField } from '@/components/ui/TextField'
+import { FillFromEnglish } from '@/components/FillFromEnglish'
 import { useCreateLookup, useUpdateLookup, type Lookup, type LookupKind } from '@/api/lookups'
 import { apiErrorCode, apiErrorMessage } from '@/lib/apiError'
 
@@ -64,6 +65,8 @@ export function LookupFormDialog({ kind, item, singular, onClose, onSaved }: Pro
     }
   }
 
+  const [nameGu, nameHi, nameEn] = useWatch({ control, name: ['nameGu', 'nameHi', 'nameEn'] })
+
   const msg = (k?: string) => (k ? t(k) : undefined)
 
   return (
@@ -105,6 +108,14 @@ export function LookupFormDialog({ kind, item, singular, onClose, onSaved }: Pro
           error={!!errors.nameEn}
           message={msg(errors.nameEn?.message)}
           {...register('nameEn')}
+        />
+        <FillFromEnglish
+          english={nameEn}
+          gu={nameGu}
+          hi={nameHi}
+          onFill={(lang, value) =>
+            setValue(lang === 'gu' ? 'nameGu' : 'nameHi', value, { shouldDirty: true, shouldValidate: lang === 'gu' })
+          }
         />
         <div className="flex items-center justify-between gap-3 rounded-lg bg-brand-soft/60 px-3 py-2.5">
           <div>

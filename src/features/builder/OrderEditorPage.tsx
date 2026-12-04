@@ -18,7 +18,17 @@ import {
 } from '@/api/orders'
 import { apiErrorCode, apiErrorMessage } from '@/lib/apiError'
 import { cn } from '@/lib/cn'
-import { draftFromOrder, emptyDraft, fingerprint, hasErrors, toRequest, validate, type DraftErrors } from './editor/draft'
+import {
+  draftFromOrder,
+  emptyDraft,
+  fingerprint,
+  hasErrors,
+  toRequest,
+  validate,
+  type DraftErrors,
+  type PartyTextField,
+} from './editor/draft'
+import { TranslatedField } from './editor/TranslatedField'
 import { FunctionCard } from './editor/FunctionCard'
 import { reducer } from './editor/reducer'
 import { useDragSensors } from './editor/dnd'
@@ -62,9 +72,12 @@ export function OrderEditorPage() {
   // copy (status change, our own saves) must never replace what the user is editing; after a
   // conflict only the "Reload order" button loads the server version.
   const [loadedFor, setLoadedFor] = useState<number | null>(null)
+  /** bumped whenever a saved order is put into the editor, so the party fields start fresh */
+  const [loadSeq, setLoadSeq] = useState(0)
   if (loaded && loadedFor !== loaded.id) {
     const d = draftFromOrder(loaded)
     dispatch({ type: 'load', draft: d })
+    setLoadSeq((n) => n + 1)
     setSavedFp(fingerprint(d))
     setOrder(loaded)
     setLoadedFor(loaded.id)
@@ -143,6 +156,7 @@ export function OrderEditorPage() {
     if (r.data) {
       const d = draftFromOrder(r.data)
       dispatch({ type: 'load', draft: d })
+      setLoadSeq((n) => n + 1)
       setSavedFp(fingerprint(d))
       setOrder(r.data)
       setBanner(null)
@@ -174,6 +188,14 @@ export function OrderEditorPage() {
   const party = (field: 'partyName' | 'locality' | 'venue' | 'mobile' | 'invocation' | 'notes') => ({
     value: draft[field],
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => dispatch({ type: 'party', field, value: e.target.value }),
+  })
+
+  const translated = (field: PartyTextField) => ({
+    value: draft[field],
+    onChange: (value: string) => dispatch({ type: 'party', field, value }),
+    gu: draft.gu[field],
+    hi: draft.hi[field],
+    onTranslated: (lang: 'gu' | 'hi', value: string) => dispatch({ type: 'partyText', lang, field, value }),
   })
 
   return (
@@ -236,18 +258,17 @@ export function OrderEditorPage() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
           <div className="min-w-0 space-y-4">
             {/* party */}
-            <Card className="space-y-3">
+            <Card className="space-y-3" key={loadSeq}>
               <h2 className="font-semibold text-brand-strong">➜ {t('builder.editor.party')}</h2>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <TextField
-                  label={t('builder.editor.partyName')}
-                  error={!!liveErrors?.partyName}
-                  message={liveErrors?.partyName ? t(liveErrors.partyName) : undefined}
-                  {...party('partyName')}
-                />
-                <TextField label={t('builder.editor.locality')} {...party('locality')} />
-              </div>
-              <TextField label={t('builder.editor.venue')} {...party('venue')} />
+              <TranslatedField
+                label={t('builder.editor.partyName')}
+                error={!!liveErrors?.partyName}
+                message={liveErrors?.partyName ? t(liveErrors.partyName) : undefined}
+                showHint
+                {...translated('partyName')}
+              />
+              <TranslatedField label={t('builder.editor.locality')} {...translated('locality')} />
+              <TranslatedField label={t('builder.editor.venue')} {...translated('venue')} />
               <div className="grid gap-3 sm:grid-cols-2">
                 <TextField
                   label={t('order.mobile')}
