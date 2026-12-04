@@ -61,7 +61,7 @@
     "nav": {
       "home": "Overview",
       "categories": "Categories",
-      "items": "Items",
+      "items": "Dishes",
       "functionTypes": "Function types & times",
       "templates": "Menu templates",
       "constantPages": "Constant pages",
@@ -126,9 +126,11 @@
     "NETWORK": "Cannot reach the server. Check the connection and try again.",
     "GENERIC": "Something went wrong. Please try again.",
     "NAME_TAKEN": "An entry with this Gujarati name already exists",
-    "IN_USE": "This is in use – hide it instead of deleting",
+    "IN_USE": "This is in use (e.g. dishes use this category) – hide it instead of deleting",
     "NOT_FOUND": "This entry no longer exists – reload the page",
-    "REORDER_MISMATCH": "The list changed meanwhile – reload and try again"
+    "REORDER_MISMATCH": "The list changed meanwhile – reload and try again",
+    "DISH_NAME_TAKEN": "A dish with this Gujarati name already exists",
+    "CATEGORY_NOT_FOUND": "That category no longer exists – reload the page"
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -164,5 +166,24 @@
     "functionTypesHint": "The occasion shown in each function heading, e.g. Meal, Reception.",
     "timesTitle": "Times of day",
     "timesHint": "Morning, afternoon, evening, night."
+  },
+  "items": {
+    "title": "Dishes",
+    "add": "Add dish",
+    "addTitle": "Add dish",
+    "editTitle": "Edit dish",
+    "deleteTitle": "Delete dish",
+    "searchPlaceholder": "Search dishes… ગુજરાતી / हिन्दी / English",
+    "all": "All",
+    "noCategory": "No category",
+    "category": "Category",
+    "categoryHint": "Default only – in an order the dish can be put under any category.",
+    "live": "Live counter",
+    "liveHint": "Printed as “લાઈવ …” in the menu",
+    "liveTag": "LIVE",
+    "showing": "{{count}} of {{total}} dishes",
+    "noMatch": "No dishes match. Try another word or category.",
+    "added": "“{{name}}” added",
+    "saved": "“{{name}}” saved"
   }
 }

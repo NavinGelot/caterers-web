@@ -10,6 +10,7 @@ import { ComingSoonPage } from '@/features/admin/ComingSoonPage'
 import { AccountsPage } from '@/features/admin/users/AccountsPage'
 import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
 import { FunctionTypesPage } from '@/features/admin/lookups/FunctionTypesPage'
+import { ItemsPage } from '@/features/admin/items/ItemsPage'
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -37,7 +38,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <AdminHomePage /> },
           { path: 'categories', element: <CategoriesPage /> },
-          { path: 'items', element: <ComingSoonPage titleKey="admin.nav.items" /> },
+          { path: 'items', element: <ItemsPage /> },
           { path: 'function-types', element: <FunctionTypesPage /> },
           { path: 'templates', element: <ComingSoonPage titleKey="admin.nav.templates" /> },
           { path: 'constant-pages', element: <ComingSoonPage titleKey="admin.nav.constantPages" /> },
