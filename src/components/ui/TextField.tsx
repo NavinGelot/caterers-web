@@ -21,7 +21,7 @@ export const TextField = forwardRef<HTMLInputElement, Props>(function TextField(
         ref={ref}
         id={inputId}
         className={cn(
-          'w-full rounded-lg border bg-white px-3 py-2 text-sm outline-none transition',
+          'w-full rounded-lg border bg-white px-3 py-2.5 text-base outline-none transition sm:py-2 sm:text-sm',
           'focus:border-maroon-700 focus:ring-2 focus:ring-maroon-700/15',
           error ? 'border-red-500' : 'border-brown-800/20',
           className,
