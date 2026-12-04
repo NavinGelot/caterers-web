@@ -1,15 +1,14 @@
 import { useId, useState, type Dispatch } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DndContext, closestCorners, type DragEndEvent } from '@dnd-kit/core'
-import { SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
+import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { formatDate } from '@/api/orders'
 import { cn } from '@/lib/cn'
 import { pickName } from '@/lib/names'
 import type { DraftFunction } from './draft'
 import type { Action } from './reducer'
-import { useDragSensors } from './dnd'
-import { SectionBlock } from './SectionBlock'
+import { SectionsEditor } from './SectionsEditor'
+import { SaveTemplateDialog, UseTemplateDialog } from './TemplateDialogs'
 import type { MenuData } from './useMenuData'
 
 interface Props {
@@ -32,7 +31,7 @@ export function FunctionCard({ fn, index, count, data, errors, dispatch, onRemov
   const lang = i18n.language
   const uid = useId()
   const [collapsed, setCollapsed] = useState(false)
-  const sensors = useDragSensors()
+  const [templateDialog, setTemplateDialog] = useState<'use' | 'save' | null>(null)
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id: fn.key,
   })
@@ -43,16 +42,6 @@ export function FunctionCard({ fn, index, count, data, errors, dispatch, onRemov
   const time = fn.timeOfDayId !== null ? data.timeById.get(fn.timeOfDayId) : undefined
   const type = fn.functionTypeId !== null ? data.typeById.get(fn.functionTypeId) : undefined
   const title = fn.customTitle || (type ? pickName(type, lang) : '')
-
-  // next category not used yet in this function (in category order)
-  const used = new Set(fn.sections.map((s) => s.categoryId))
-  const nextCategory = data.categories.find((c) => c.active && !used.has(c.id))
-
-  const onDragEnd = (e: DragEndEvent) => {
-    if (e.over && e.active.id !== e.over.id) {
-      dispatch({ type: 'moveSection', fn: fn.key, from: String(e.active.id), to: String(e.over.id) })
-    }
-  }
 
   const select = (value: number | null, list: typeof data.times, onChange: (v: number | null) => void, label: string, id: string) => (
     <select
@@ -218,37 +207,38 @@ export function FunctionCard({ fn, index, count, data, errors, dispatch, onRemov
             </p>
           )}
 
-          {/* sections */}
-          <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={onDragEnd}>
-            <SortableContext items={fn.sections.map((s) => s.key)} strategy={verticalListSortingStrategy}>
-              <div className="space-y-2">
-                {fn.sections.map((s) => (
-                  <SectionBlock key={s.key} fnKey={fn.key} section={s} data={data} dispatch={dispatch} />
-                ))}
-              </div>
-            </SortableContext>
-          </DndContext>
-
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => dispatch({ type: 'addSection', fn: fn.key, categoryId: nextCategory?.id ?? null })}
-              className="rounded-lg px-2 py-1 text-sm font-semibold text-brand-strong hover:bg-brand-soft"
-            >
-              + {t('order.addCategory')}
-            </button>
-            {!used.has(null) && (
-              <button
-                type="button"
-                onClick={() => dispatch({ type: 'addSection', fn: fn.key, categoryId: null })}
-                className="rounded-lg px-2 py-1 text-sm text-muted hover:bg-brand-soft"
-              >
-                + {t('order.addWithoutHeading')}
-              </button>
-            )}
-          </div>
+          <SectionsEditor
+            fn={fn}
+            data={data}
+            dispatch={dispatch}
+            extra={
+              <>
+                <span className="mx-1 hidden h-4 w-px bg-surface-border sm:block" />
+                <button
+                  type="button"
+                  onClick={() => setTemplateDialog('use')}
+                  className="rounded-lg px-2 py-1 text-sm text-brand hover:bg-brand-soft"
+                >
+                  📋 {t('template.use')}
+                </button>
+                {dishCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setTemplateDialog('save')}
+                    className="rounded-lg px-2 py-1 text-sm text-muted hover:bg-brand-soft"
+                  >
+                    💾 {t('template.saveAs')}
+                  </button>
+                )}
+              </>
+            }
+          />
         </div>
       )}
+      {templateDialog === 'use' && (
+        <UseTemplateDialog fn={fn} data={data} dispatch={dispatch} onClose={() => setTemplateDialog(null)} />
+      )}
+      {templateDialog === 'save' && <SaveTemplateDialog fn={fn} onClose={() => setTemplateDialog(null)} />}
     </section>
   )
 }

@@ -12,9 +12,11 @@ interface Props {
   data: MenuData
   /** hide the heading when shown inside the phone sheet (it has its own title) */
   hideTitle?: boolean
+  /** templates: no invocation / party header */
+  menuOnly?: boolean
 }
 
-export function PreviewSidebar({ lang, onLangChange, draft, data, hideTitle = false }: Props) {
+export function PreviewSidebar({ lang, onLangChange, draft, data, hideTitle = false, menuOnly = false }: Props) {
   const { t } = useTranslation()
   return (
     <aside className="space-y-3">
@@ -36,8 +38,8 @@ export function PreviewSidebar({ lang, onLangChange, draft, data, hideTitle = fa
           ))}
         </div>
       </div>
-      <PreviewPage lang={lang} draft={draft} data={data} />
-      <p className="text-xs text-muted">{t('order.previewNote')}</p>
+      <PreviewPage lang={lang} draft={draft} data={data} menuOnly={menuOnly} />
+      {!menuOnly && <p className="text-xs text-muted">{t('order.previewNote')}</p>}
     </aside>
   )
 }

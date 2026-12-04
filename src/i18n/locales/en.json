@@ -15,7 +15,8 @@
     "edit": "Edit",
     "delete": "Delete",
     "loading": "Loading…",
-    "retry": "Try again"
+    "retry": "Try again",
+    "back": "Back"
   },
   "area": {
     "builder": "Menu Builder",
@@ -126,7 +127,7 @@
     "NETWORK": "Cannot reach the server. Check the connection and try again.",
     "GENERIC": "Something went wrong. Please try again.",
     "NAME_TAKEN": "An entry with this Gujarati name already exists",
-    "IN_USE": "This is in use (e.g. dishes use this category) – hide it instead of deleting",
+    "IN_USE": "This is in use (on orders, templates or dishes) – hide it instead of deleting",
     "NOT_FOUND": "This entry no longer exists – reload the page",
     "REORDER_MISMATCH": "The list changed meanwhile – reload and try again",
     "DISH_NAME_TAKEN": "A dish with this Gujarati name already exists",
@@ -135,7 +136,9 @@
     "ORDER_NOT_FOUND": "This order does not exist (anymore).",
     "ORDER_NOT_DELETABLE": "Only Draft or Cancelled orders can be deleted – cancel it first.",
     "ITEM_NOT_FOUND": "A dish on this order no longer exists – reload the page",
-    "BAD_REQUEST_BODY": "Something went wrong. Please try again."
+    "BAD_REQUEST_BODY": "Something went wrong. Please try again.",
+    "TEMPLATE_NAME_TAKEN": "A template with this name already exists",
+    "TEMPLATE_NOT_FOUND": "This template no longer exists"
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -225,7 +228,6 @@
     "personsRule": "Persons must be at least 1",
     "customTitle": "Own heading (optional)",
     "customTitleHint": "Instead of the occasion, e.g. “પાટ નો સવાર નો નાસ્તો”",
-    "dishCount": "{{count}} dishes",
     "addCategory": "Add category",
     "addWithoutHeading": "Dishes without heading",
     "noHeading": "(no heading)",
@@ -274,6 +276,43 @@
       "working": "Writing in Gujarati and Hindi…",
       "refresh": "Suggest again",
       "refreshHint": "Replace both with fresh suggestions from what you typed"
-    }
+    },
+    "dishCount_one": "{{count}} dish",
+    "dishCount_other": "{{count}} dishes"
+  },
+  "template": {
+    "add": "Add template",
+    "addTitle": "New template",
+    "editTitle": "Edit template",
+    "pageHint": "Ready-made menus for one function, e.g. “Standard Gujarati Lunch”. In the Menu Builder, use “Use template” on a function and then change what you need.",
+    "none": "No templates yet.",
+    "emptyHint": "Add one here, or open an order and use “Save as template” on a function.",
+    "dragHint": "Drag ⠿ to change the order shown in the Menu Builder.",
+    "name": "Template name",
+    "nameHint": "For example: Standard Gujarati Lunch, Wedding Dinner – 3 sweets",
+    "occasionHint": "Optional. Templates for the same occasion are suggested first, and an empty occasion / time on the function is filled in.",
+    "showHint": "Hidden templates are not offered in the Menu Builder",
+    "dishes": "Dishes",
+    "needsDish": "Add at least one dish.",
+    "saved": "Template “{{name}}” saved",
+    "deleted": "Template “{{name}}” deleted",
+    "deleteTitle": "Delete template?",
+    "deleteConfirm": "Delete the template “{{name}}”? Orders made with it are not changed.",
+    "use": "Use template",
+    "useTitle": "Use a template",
+    "search": "Search templates…",
+    "noMatch": "No template matches.",
+    "hiddenSkipped_one": "{{count}} hidden dish will be left out",
+    "hiddenSkipped_other": "{{count}} hidden dishes will be left out",
+    "applyTitle": "Use “{{name}}”",
+    "alreadyHasDishes": "This function already has dishes.",
+    "replaceHint": "Replace: remove the current dishes and put the template's dishes.",
+    "addHint": "Add: keep the current dishes and add the template's dishes (dishes already there are not added twice).",
+    "replaceDishes": "Replace dishes",
+    "addToDishes": "Add to dishes",
+    "saveAs": "Save as template",
+    "saveTitle": "Save as template",
+    "saveHint": "Saves this function's categories and dishes (with occasion and time). Date and persons are not saved.",
+    "savedFromOrder": "Saved as template “{{name}}”. It is now offered under “Use template”, and can be changed in Admin → Menu templates."
   }
 }

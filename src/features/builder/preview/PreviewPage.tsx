@@ -12,7 +12,18 @@ const FONT: Record<PdfLanguage, string> = { gu: 'font-gu', hi: 'font-hi', en: 'f
  * categories in two columns). Sizes use container units, so it scales with the space it gets.
  * Real page breaks are added when the PDF is made.
  */
-export function PreviewPage({ lang, draft, data }: { lang: PdfLanguage; draft: Draft; data: MenuData }) {
+export function PreviewPage({
+  lang,
+  draft,
+  data,
+  menuOnly = false,
+}: {
+  lang: PdfLanguage
+  draft: Draft
+  data: MenuData
+  /** templates: just the dishes, no invocation / party header */
+  menuOnly?: boolean
+}) {
   const { t } = useTranslation()
   const functions = layoutMenu(draft, data, lang)
   // the standard invocation is printed in the PDF language; a custom one is printed as typed
@@ -39,12 +50,16 @@ export function PreviewPage({ lang, draft, data }: { lang: PdfLanguage; draft: D
         />
 
         <div className="px-[6%] pb-[5em] pt-[1.2em]">
-          {invocation && <div className="text-center text-[0.95em] font-bold text-[#ED1C24]">{invocation}</div>}
-          <div className="mx-[4%] border-b border-[#9c8a7a] text-center text-[1.6em] font-bold leading-snug text-[#2E3092]">
-            {partyName || '—'}
-            {locality && <span className="ml-[0.4em] text-[0.45em]">{locality}</span>}
-          </div>
-          {venue && <div className="mt-[0.3em] text-center text-[0.8em] font-bold text-[#222]">{venue}</div>}
+          {!menuOnly && (
+            <>
+              {invocation && <div className="text-center text-[0.95em] font-bold text-[#ED1C24]">{invocation}</div>}
+              <div className="mx-[4%] border-b border-[#9c8a7a] text-center text-[1.6em] font-bold leading-snug text-[#2E3092]">
+                {partyName || '—'}
+                {locality && <span className="ml-[0.4em] text-[0.45em]">{locality}</span>}
+              </div>
+              {venue && <div className="mt-[0.3em] text-center text-[0.8em] font-bold text-[#222]">{venue}</div>}
+            </>
+          )}
 
           {functions.length === 0 && (
             <p className="mt-[3em] text-center font-sans text-[0.85em] text-muted">{t('order.previewEmpty')}</p>
