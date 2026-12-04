@@ -28,7 +28,7 @@ import {
   type DraftErrors,
   type PartyTextField,
 } from './editor/draft'
-import { TranslatedField } from './editor/TranslatedField'
+import { TranslatedField } from '@/components/TranslatedField'
 import { FunctionCard } from './editor/FunctionCard'
 import { reducer } from './editor/reducer'
 import { useDragSensors } from './editor/dnd'

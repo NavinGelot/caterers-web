@@ -193,7 +193,9 @@
     "showing": "{{count}} of {{total}} dishes",
     "noMatch": "No dishes match. Try another word or category.",
     "added": "“{{name}}” added",
-    "saved": "“{{name}}” saved"
+    "saved": "“{{name}}” saved",
+    "nameEnHint": "Type the dish name in English – Gujarati and Hindi fill in below.",
+    "checkGujarati": "The Gujarati name is printed on the menu – check the spelling before saving."
   },
   "status": {
     "DRAFT": "Draft",

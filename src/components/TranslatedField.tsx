@@ -26,6 +26,11 @@ interface Props {
   message?: string
   /** explain the boxes (shown once, under the first field) */
   showHint?: boolean
+  /** problem with a Gujarati / Hindi box (e.g. required, name taken), shown under it in red */
+  boxErrors?: Partial<Record<TrLang, string>>
+  /** labels for the two boxes; default ગુજ. / हिं. */
+  boxLabels?: Partial<Record<TrLang, string>>
+  maxLength?: number
 }
 
 const LANG_FONT: Record<TrLang, string> = { gu: 'font-gu', hi: 'font-hi' }
@@ -35,7 +40,7 @@ const LANG_FONT: Record<TrLang, string> = { gu: 'font-gu', hi: 'font-hi' }
  * The versions fill in by themselves while typing; once the user edits one, it is never
  * replaced automatically again (↻ asks for fresh suggestions on purpose).
  */
-export function TranslatedField({ label, value, onChange, gu, hi, onTranslated, error, message, showHint }: Props) {
+export function TranslatedField({ label, value, onChange, gu, hi, onTranslated, error, message, showHint, boxErrors, boxLabels, maxLength }: Props) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const tr = useTransliteration(value)
@@ -92,7 +97,14 @@ export function TranslatedField({ label, value, onChange, gu, hi, onTranslated, 
 
   return (
     <div className="space-y-1.5">
-      <TextField label={label} value={value} onChange={(e) => onChange(e.target.value)} error={error} message={message} />
+      <TextField
+        label={label}
+        value={value}
+        maxLength={maxLength}
+        onChange={(e) => onChange(e.target.value)}
+        error={error}
+        message={message}
+      />
       <div className="grid gap-2 rounded-lg bg-brand-soft/50 p-2 sm:grid-cols-2">
         {TR_LANGS.map((lang) => (
           <div key={lang} className="min-w-0">
@@ -100,7 +112,9 @@ export function TranslatedField({ label, value, onChange, gu, hi, onTranslated, 
               <span className="w-10 shrink-0 text-xs font-medium text-muted">{t(`order.tr.${lang}`)}</span>
               <input
                 lang={lang}
-                aria-label={`${label} – ${t(`order.tr.${lang}`)}`}
+                aria-label={boxLabels?.[lang] ?? `${label} – ${t(`order.tr.${lang}`)}`}
+                aria-invalid={!!boxErrors?.[lang] || undefined}
+                maxLength={maxLength}
                 value={current[lang]}
                 placeholder={value.trim() ? t('order.tr.sameAsTyped') : ''}
                 onChange={(e) => onTranslated(lang, e.target.value)}
@@ -109,10 +123,12 @@ export function TranslatedField({ label, value, onChange, gu, hi, onTranslated, 
                 className={cn(
                   'min-w-0 flex-1 rounded-md border border-label/15 bg-white px-2 py-1.5 text-base outline-none sm:text-sm',
                   'focus:border-brand-strong focus:ring-2 focus:ring-brand-strong/15',
+                  boxErrors?.[lang] && 'border-red-500',
                   LANG_FONT[lang],
                 )}
               />
             </div>
+            {boxErrors?.[lang] && <p className="mt-0.5 pl-11 text-xs text-red-600">{boxErrors[lang]}</p>}
             {focused === lang && altWords(lang).length > 0 && (
               <div className="mt-1 flex flex-wrap items-center gap-1 pl-11 text-xs" aria-label={t('order.tr.otherSpellings')}>
                 {altWords(lang).map((w) =>

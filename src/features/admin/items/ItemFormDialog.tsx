@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { Switch } from '@/components/ui/Switch'
-import { TextField } from '@/components/ui/TextField'
-import { FillFromEnglish } from '@/components/FillFromEnglish'
+import { TranslatedField } from '@/components/TranslatedField'
 import { useCreateItem, useUpdateItem, type Item } from '@/api/items'
 import type { Lookup } from '@/api/lookups'
 import { apiErrorCode, apiErrorMessage } from '@/lib/apiError'
@@ -94,37 +93,26 @@ export function ItemFormDialog({ item, categories, defaultCategoryId, onClose, o
       }
     >
       <form id="item-form" onSubmit={handleSubmit(onSubmit)} className="space-y-3" noValidate>
-        <TextField
-          label={t('lookup.nameGu')}
-          lang="gu"
-          className="font-gu"
-          error={!!errors.nameGu}
-          message={msg(errors.nameGu?.message) ?? t('lookup.nameGuHint')}
-          {...register('nameGu')}
-        />
-        <TextField
-          label={t('lookup.nameHi')}
-          lang="hi"
-          className="font-hi"
-          error={!!errors.nameHi}
-          message={msg(errors.nameHi?.message)}
-          {...register('nameHi')}
-        />
-        <TextField
+        <TranslatedField
           label={t('lookup.nameEn')}
-          lang="en"
-          error={!!errors.nameEn}
-          message={msg(errors.nameEn?.message)}
-          {...register('nameEn')}
-        />
-        <FillFromEnglish
-          english={nameEn}
+          value={nameEn}
+          onChange={(v) => setValue('nameEn', v, { shouldDirty: true, shouldValidate: !!errors.nameEn })}
           gu={nameGu}
           hi={nameHi}
-          onFill={(lang, value) =>
-            setValue(lang === 'gu' ? 'nameGu' : 'nameHi', value, { shouldDirty: true, shouldValidate: lang === 'gu' })
+          onTranslated={(lang, v) =>
+            setValue(lang === 'gu' ? 'nameGu' : 'nameHi', v, {
+              shouldDirty: true,
+              shouldValidate: !!(lang === 'gu' ? errors.nameGu : errors.nameHi),
+            })
           }
+          error={!!errors.nameEn}
+          message={msg(errors.nameEn?.message) ?? t('items.nameEnHint')}
+          boxLabels={{ gu: t('lookup.nameGu'), hi: t('lookup.nameHi') }}
+          boxErrors={{ gu: msg(errors.nameGu?.message), hi: msg(errors.nameHi?.message) }}
+          maxLength={150}
+          showHint
         />
+        <p className="text-xs text-muted">{t('items.checkGujarati')}</p>
 
         <div className="space-y-1">
           <label htmlFor={selectId} className="block text-sm font-medium text-label">
