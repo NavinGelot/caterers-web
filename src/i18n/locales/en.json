@@ -142,7 +142,15 @@
     "FUNCTION_NEEDS_DISH": "Each function needs at least one dish.",
     "PDF_SERVICE_UNAVAILABLE": "The PDF service is not available right now – try again in a minute.",
     "PDF_NOT_FOUND": "This PDF no longer exists.",
-    "BAD_LANGUAGE": "Unknown language."
+    "BAD_LANGUAGE": "Unknown language.",
+    "FILE_TOO_BIG": "The file is too big (max 20 MB).",
+    "NOT_A_PDF": "This file is not a PDF that can be read.",
+    "PDF_PROTECTED": "The PDF is password-protected – save it without a password.",
+    "PDF_EMPTY": "The PDF has no pages.",
+    "PDF_TOO_MANY_PAGES": "At most 20 pages.",
+    "FILE_EMPTY": "Choose a PDF file.",
+    "PAGES_IN_USE": "These pages are in use – use another version first.",
+    "PAGES_USED_BY_PDFS": "PDFs already sent use these pages, so they are kept."
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -345,5 +353,33 @@
     "missingTitle_other": "{{count}} names have no translation and will print in Gujarati:",
     "missingHint": "Add the translation in Admin (Dishes / Categories / Function types) if you want it in this language.",
     "saveFirst": "Save the order first"
+  },
+  "pages": {
+    "intro": "These pages come before and after the menu in every customer PDF, in every language. To change them, make the pages (e.g. in CorelDRAW), export as an A4 PDF and upload it here. PDFs already made keep the pages they had.",
+    "frontTitle": "Before the menu",
+    "frontHint": "Cover, terms, about us…",
+    "backTitle": "After the menu",
+    "backHint": "Extra charges, thank you…",
+    "frontUpload": "Upload new pages before the menu",
+    "backUpload": "Upload new pages after the menu",
+    "replace": "Upload new PDF",
+    "uploading": "Uploading…",
+    "view": "View PDF",
+    "inUse": "In use",
+    "none": "No pages set.",
+    "uploaded_one": "“{{name}}” ({{count}} page) is now used for new PDFs.",
+    "uploaded_other": "“{{name}}” ({{count}} pages) is now used for new PDFs.",
+    "notA4_one": "Page {{pages}} is not A4 portrait – it may look different from the other pages.",
+    "notA4_other": "Pages {{pages}} are not A4 portrait – they may look different from the other pages.",
+    "switched": "“{{name}}” is used again for new PDFs.",
+    "earlier_one": "Earlier version ({{count}})",
+    "earlier_other": "Earlier versions ({{count}})",
+    "useThis": "Use this",
+    "usedBy_one": "in {{count}} PDF",
+    "usedBy_other": "in {{count}} PDFs",
+    "pageN": "Page {{n}}",
+    "deleteTitle": "Delete these pages?",
+    "deleteConfirm": "Delete “{{name}}”? It was never used for a customer PDF.",
+    "deleted": "“{{name}}” deleted."
   }
 }

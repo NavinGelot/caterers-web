@@ -6,7 +6,7 @@ import { AdminLayout } from '@/layouts/AdminLayout'
 import { OrdersPage } from '@/features/builder/OrdersPage'
 import { OrderEditorPage } from '@/features/builder/OrderEditorPage'
 import { AdminHomePage } from '@/features/admin/AdminHomePage'
-import { ComingSoonPage } from '@/features/admin/ComingSoonPage'
+import { ConstantPagesPage } from '@/features/admin/constantPages/ConstantPagesPage'
 import { AccountsPage } from '@/features/admin/users/AccountsPage'
 import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
 import { FunctionTypesPage } from '@/features/admin/lookups/FunctionTypesPage'
@@ -45,7 +45,7 @@ export const router = createBrowserRouter([
           { path: 'templates', element: <TemplatesPage /> },
           { path: 'templates/new', element: <TemplateEditorPage /> },
           { path: 'templates/:templateId', element: <TemplateEditorPage /> },
-          { path: 'constant-pages', element: <ComingSoonPage titleKey="admin.nav.constantPages" /> },
+          { path: 'constant-pages', element: <ConstantPagesPage /> },
           { path: 'accounts', element: <AccountsPage /> },
         ],
       },
