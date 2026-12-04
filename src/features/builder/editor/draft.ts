@@ -26,6 +26,15 @@ export interface DraftFunction {
   persons: number | ''
   sections: DraftSection[]
 }
+/** Party name, locality and venue in one PDF language (Gujarati or Hindi). '' = print what was typed. */
+export interface PartyText {
+  partyName: string
+  locality: string
+  venue: string
+}
+export type PartyTextField = keyof PartyText
+const emptyPartyText = (): PartyText => ({ partyName: '', locality: '', venue: '' })
+
 export interface Draft {
   partyName: string
   locality: string
@@ -33,6 +42,8 @@ export interface Draft {
   mobile: string
   invocation: string
   notes: string
+  gu: PartyText
+  hi: PartyText
   functions: DraftFunction[]
 }
 
@@ -42,7 +53,8 @@ export const newKey = () => `k${Date.now().toString(36)}${(counter++).toString(3
 export const DEFAULT_INVOCATION = 'શ્રી ગણેશાય નમઃ'
 
 export function emptyDraft(): Draft {
-  return { partyName: '', locality: '', venue: '', mobile: '', invocation: DEFAULT_INVOCATION, notes: '', functions: [] }
+  return { partyName: '', locality: '', venue: '', mobile: '', invocation: DEFAULT_INVOCATION, notes: '',
+    gu: emptyPartyText(), hi: emptyPartyText(), functions: [] }
 }
 
 export function newFunction(): DraftFunction {
@@ -57,6 +69,8 @@ export function draftFromOrder(o: Order): Draft {
     mobile: o.mobile ?? '',
     invocation: o.invocation ?? '',
     notes: o.notes ?? '',
+    gu: { partyName: o.gu?.partyName ?? '', locality: o.gu?.locality ?? '', venue: o.gu?.venue ?? '' },
+    hi: { partyName: o.hi?.partyName ?? '', locality: o.hi?.locality ?? '', venue: o.hi?.venue ?? '' },
     functions: o.functions.map((f) => ({
       key: newKey(),
       date: f.date,
@@ -87,6 +101,8 @@ export function toRequest(d: Draft, version: number | null): OrderRequest {
     mobile: d.mobile.trim(),
     invocation: d.invocation,
     notes: d.notes,
+    gu: { partyName: d.gu.partyName.trim(), locality: d.gu.locality.trim(), venue: d.gu.venue.trim() },
+    hi: { partyName: d.hi.partyName.trim(), locality: d.hi.locality.trim(), venue: d.hi.venue.trim() },
     version,
     functions: d.functions.map((f) => ({
       date: f.date,
@@ -134,6 +150,12 @@ export function validate(d: Draft): DraftErrors {
   if (e.partyName || e.mobile) e.first = 'order.fixParty'
   else if (Object.keys(e.functions).length) e.first = 'order.fixFunctions'
   return e
+}
+
+/** What a PDF language prints for party name / locality / venue: its own version, else what was typed. */
+export function partyFor(d: Draft, lang: 'gu' | 'hi' | 'en', field: PartyTextField): string {
+  const own = lang === 'en' ? '' : d[lang][field].trim()
+  return own || d[field].trim()
 }
 
 export const hasErrors = (e: DraftErrors) => !!e.first

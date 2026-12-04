@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/cn'
-import { DEFAULT_INVOCATION, type Draft } from '../editor/draft'
+import { DEFAULT_INVOCATION, partyFor, type Draft } from '../editor/draft'
 import type { MenuData } from '../editor/useMenuData'
 import { layoutMenu, type PrintedSection } from './menuLayout'
 import { INVOCATION, type PdfLanguage } from './types'
@@ -16,6 +16,9 @@ export function PreviewPage({ lang, draft, data }: { lang: PdfLanguage; draft: D
   const { t } = useTranslation()
   const functions = layoutMenu(draft, data, lang)
   // the standard invocation is printed in the PDF language; a custom one is printed as typed
+  const partyName = partyFor(draft, lang, 'partyName')
+  const locality = partyFor(draft, lang, 'locality')
+  const venue = partyFor(draft, lang, 'venue')
   const invocation = draft.invocation.trim() === DEFAULT_INVOCATION ? INVOCATION[lang] : draft.invocation.trim()
 
   return (
@@ -38,10 +41,10 @@ export function PreviewPage({ lang, draft, data }: { lang: PdfLanguage; draft: D
         <div className="px-[6%] pb-[5em] pt-[1.2em]">
           {invocation && <div className="text-center text-[0.95em] font-bold text-[#ED1C24]">{invocation}</div>}
           <div className="mx-[4%] border-b border-[#9c8a7a] text-center text-[1.6em] font-bold leading-snug text-[#2E3092]">
-            {draft.partyName || '—'}
-            {draft.locality && <span className="ml-[0.4em] text-[0.45em]">{draft.locality}</span>}
+            {partyName || '—'}
+            {locality && <span className="ml-[0.4em] text-[0.45em]">{locality}</span>}
           </div>
-          {draft.venue && <div className="mt-[0.3em] text-center text-[0.8em] font-bold text-[#222]">{draft.venue}</div>}
+          {venue && <div className="mt-[0.3em] text-center text-[0.8em] font-bold text-[#222]">{venue}</div>}
 
           {functions.length === 0 && (
             <p className="mt-[3em] text-center font-sans text-[0.85em] text-muted">{t('order.previewEmpty')}</p>

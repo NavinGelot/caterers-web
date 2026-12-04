@@ -43,11 +43,19 @@ export interface Order {
   mobile: string | null
   invocation: string | null
   notes: string | null
+  /** Gujarati / Hindi versions of party name, locality and venue */
+  gu: PartyTextOut | null
+  hi: PartyTextOut | null
   status: OrderStatus
   version: number
   createdAt: string
   updatedAt: string
   functions: OrderFunction[]
+}
+export interface PartyTextOut {
+  partyName: string | null
+  locality: string | null
+  venue: string | null
 }
 export interface OrderSummary {
   id: number
@@ -72,6 +80,8 @@ export interface OrderRequest {
   mobile: string
   invocation: string
   notes: string
+  gu: { partyName: string; locality: string; venue: string }
+  hi: { partyName: string; locality: string; venue: string }
   version: number | null
   functions: Array<{
     date: string

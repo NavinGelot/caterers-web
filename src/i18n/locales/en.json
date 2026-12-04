@@ -170,7 +170,11 @@
     "functionTypesTitle": "Function types",
     "functionTypesHint": "The occasion shown in each function heading, e.g. Meal, Reception.",
     "timesTitle": "Times of day",
-    "timesHint": "Morning, afternoon, evening, night."
+    "timesHint": "Morning, afternoon, evening, night.",
+    "fillFromEn": "Fill Gujarati & Hindi from English",
+    "fillFromEnHint": "Writes the English name in Gujarati and Hindi letters into the empty boxes – check it, e.g. \"Sweet\" becomes સ્વીટ, not મીઠાઈ.",
+    "fillUnavailable": "Automatic Gujarati/Hindi is not available right now.",
+    "fillNothing": "Gujarati and Hindi are already filled in."
   },
   "items": {
     "title": "Dishes",
@@ -257,6 +261,17 @@
     "deleteTitle": "Delete order",
     "deleteConfirm": "Delete order {{no}} of {{name}}? This cannot be undone.",
     "moveUp": "Move up",
-    "moveDown": "Move down"
+    "moveDown": "Move down",
+    "tr": {
+      "gu": "ગુજ.",
+      "hi": "हिं.",
+      "hint": "Gujarati and Hindi fill in by themselves – correct them if needed.",
+      "sameAsTyped": "(as typed)",
+      "otherSpellings": "Other spellings",
+      "unavailable": "Automatic Gujarati/Hindi is not available right now – type them yourself, or leave empty to print as typed.",
+      "working": "Writing in Gujarati and Hindi…",
+      "refresh": "Suggest again",
+      "refreshHint": "Replace both with fresh suggestions from what you typed"
+    }
   }
 }
