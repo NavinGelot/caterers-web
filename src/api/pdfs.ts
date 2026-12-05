@@ -44,6 +44,13 @@ export async function downloadKitchenSheet(orderId: number, lang: PdfLanguage): 
   return download(() => api.get<Blob>(`/orders/${orderId}/kitchen-sheet`, { params: { lang }, responseType: 'blob' }))
 }
 
+/** Purchase list of the saved order, with or without prices (not kept). */
+export async function downloadPurchaseList(orderId: number, lang: PdfLanguage, prices: boolean): Promise<string> {
+  return download(() =>
+    api.get<Blob>(`/orders/${orderId}/purchase-list`, { params: { lang, prices }, responseType: 'blob' }),
+  )
+}
+
 async function download(request: () => Promise<{ data: Blob; headers: Record<string, unknown> }>): Promise<string> {
   try {
     const res = await request()

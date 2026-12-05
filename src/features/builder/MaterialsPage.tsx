@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { money, useSuppliers, useUnits } from '@/api/inventory'
 import { useLookups } from '@/api/lookups'
-import { downloadKitchenSheet } from '@/api/pdfs'
+import { downloadKitchenSheet, downloadPurchaseList } from '@/api/pdfs'
 import { useRequirements, type FunctionNeeds, type NeededMaterial } from '@/api/requirements'
 import { apiErrorMessage } from '@/lib/apiError'
 import { cn } from '@/lib/cn'
@@ -24,7 +24,8 @@ export function MaterialsPage() {
   const { data: suppliers = [] } = useSuppliers()
   const [tab, setTab] = useState<'total' | 'functions'>('total')
   const [sheetLang, setSheetLang] = useState<PdfLanguage>('gu')
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState<'sheet' | 'purchase' | null>(null)
+  const [withPrices, setWithPrices] = useState(true)
   const [sheetError, setSheetError] = useState<string | null>(null)
 
   const groupName = useMemo(() => {
@@ -38,15 +39,16 @@ export function MaterialsPage() {
   const name = (m: NeededMaterial) => pickName(m, lang)
   const q = (m: NeededMaterial) => formatQty(m.qty, m.unitCode, units, lang)
 
-  const sheet = async () => {
+  const download = async (what: 'sheet' | 'purchase') => {
     setSheetError(null)
-    setBusy(true)
+    setBusy(what)
     try {
-      await downloadKitchenSheet(orderId, sheetLang)
+      if (what === 'sheet') await downloadKitchenSheet(orderId, sheetLang)
+      else await downloadPurchaseList(orderId, sheetLang, withPrices)
     } catch (e) {
       setSheetError(apiErrorMessage(e, t))
     } finally {
-      setBusy(false)
+      setBusy(null)
     }
   }
 
@@ -79,7 +81,7 @@ export function MaterialsPage() {
       </div>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <h1 className="mr-auto text-xl font-semibold text-brand">{t('materials.title')}</h1>
-        <div className="flex items-center gap-1 rounded-lg bg-brand-soft p-1" role="group" aria-label={t('materials.sheetLanguage')}>
+        <div className="flex items-center gap-1 rounded-lg bg-brand-soft p-1" role="group" aria-label={t('materials.downloadLanguage')}>
           {PDF_LANGUAGES.map((l) => (
             <button
               key={l.code}
@@ -92,9 +94,23 @@ export function MaterialsPage() {
             </button>
           ))}
         </div>
-        <Button onClick={() => void sheet()} disabled={busy}>
-          {busy ? t('pdf.making') : `⬇ ${t('materials.kitchenSheet')}`}
+        <Button variant="secondary" onClick={() => void download('sheet')} disabled={busy !== null}>
+          {busy === 'sheet' ? t('pdf.making') : `⬇ ${t('materials.kitchenSheet')}`}
         </Button>
+        <div className="flex items-center gap-2">
+          <Button onClick={() => void download('purchase')} disabled={busy !== null}>
+            {busy === 'purchase' ? t('pdf.making') : `⬇ ${t('materials.purchaseList')}`}
+          </Button>
+          <label className="flex items-center gap-1.5 text-sm text-label">
+            <input
+              type="checkbox"
+              checked={withPrices}
+              onChange={(e) => setWithPrices(e.target.checked)}
+              className="h-4 w-4 accent-brand"
+            />
+            {t('materials.withPrices')}
+          </label>
+        </div>
       </div>
       {sheetError && (
         <div role="alert" className="mb-4 rounded-lg border border-red-300 bg-red-50 px-4 py-2 text-sm text-red-700">

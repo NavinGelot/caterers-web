@@ -514,6 +514,9 @@
     "personsN_one": "{{count}} person",
     "personsN_other": "{{count}} persons",
     "plate": "per plate",
-    "howCalculated": "Calculated from the saved order: recipe quantity × persons ÷ recipe persons (fixed items as they are) + wastage. Prices are the rates on each function's date. Both dishes of a choice (A / B) are counted."
+    "howCalculated": "Calculated from the saved order: recipe quantity × persons ÷ recipe persons (fixed items as they are) + wastage. Prices are the rates on each function's date. Both dishes of a choice (A / B) are counted.",
+    "purchaseList": "Purchase list",
+    "withPrices": "with prices",
+    "downloadLanguage": "Language of the downloads"
   }
 }
