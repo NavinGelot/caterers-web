@@ -35,7 +35,8 @@
   "builder": {
     "nav": {
       "orders": "ऑर्डर",
-      "newOrder": "नया ऑर्डर"
+      "newOrder": "नया ऑर्डर",
+      "reports": "रिपोर्ट"
     },
     "orders": {
       "title": "ऑर्डर",
@@ -160,7 +161,8 @@
     "PACK_INCOMPLETE": "पैक और उसमें कितना, दोनों लिखें",
     "NOT_A_PACK": "डिब्बा, बोरी, बॉक्स, क्रेट या कैन चुनें",
     "UNIT_DOES_NOT_FIT": "यह इकाई कच्चे माल से मेल नहीं खाती (जैसे किलो में तौली जाने वाली चीज़ के लिए लीटर)।",
-    "DUPLICATE_PRODUCT": "एक कच्चा माल रेसिपी में दो बार है।"
+    "DUPLICATE_PRODUCT": "एक कच्चा माल रेसिपी में दो बार है।",
+    "BAD_YEAR": "कृपया सही वर्ष चुनें।"
   },
   "lookup": {
     "add": "{{what}} जोड़ें",
@@ -517,5 +519,37 @@
     "purchaseList": "खरीद सूची",
     "withPrices": "भाव सहित",
     "downloadLanguage": "डाउनलोड की भाषा"
+  },
+  "reports": {
+    "title": "रिपोर्ट",
+    "next7": "अगले 7 दिन",
+    "next30": "अगले 30 दिन",
+    "functions_one": "{{count}} प्रसंग",
+    "functions_other": "{{count}} प्रसंग",
+    "persons": "{{n}} व्यक्ति",
+    "waiting": "कन्फर्म बाकी",
+    "waitingHint": "ड्राफ्ट या भाव भेजे गए ऑर्डर, अभी आने वाले",
+    "confirmed": "कन्फर्म ऑर्डर",
+    "confirmedHint": "अभी आने वाले",
+    "upcomingTitle": "अगले 30 दिनों के प्रसंग",
+    "noUpcoming": "अगले 30 दिनों में कोई प्रसंग नहीं है।",
+    "date": "तारीख",
+    "party": "पार्टी",
+    "function": "प्रसंग",
+    "personsCol": "व्यक्ति",
+    "today": "आज",
+    "tomorrow": "कल",
+    "yearTitle": "वर्ष",
+    "perMonth": "महीने के अनुसार – {{year}}",
+    "month": "महीना",
+    "ordersCol": "ऑर्डर",
+    "functionsCol": "प्रसंग",
+    "total": "कुल",
+    "monthHint": "प्रसंग की तारीख के अनुसार। रद्द ऑर्डर नहीं गिने गए।",
+    "topDishes": "सबसे ज़्यादा मंगाए गए व्यंजन – {{year}}",
+    "times_one": "{{count}} बार",
+    "times_other": "{{count}} बार",
+    "noDishes": "इस वर्ष अभी कोई ऑर्डर नहीं है।",
+    "topHint": "व्यंजन कितने प्रसंगों में परोसा गया।"
   }
 }

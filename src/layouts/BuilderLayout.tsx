@@ -24,6 +24,9 @@ export function BuilderLayout() {
           <NavLink to="/app/orders/new" className={tab}>
             + {t('builder.nav.newOrder')}
           </NavLink>
+          <NavLink to="/app/reports" className={tab}>
+            {t('builder.nav.reports')}
+          </NavLink>
         </div>
       </nav>
       <main className="mx-auto w-full min-w-0 max-w-screen-2xl flex-1 px-3 py-5 pb-24 sm:px-4 md:py-6 lg:pb-6">
