@@ -486,6 +486,34 @@
     "copyFrom": "Copy from dish",
     "copyHint": "Puts that dish's raw materials here – then change what's different and Save.",
     "noneToCopy": "No other dish has a recipe yet.",
-    "copied": "Copied – change what's different and Save."
+    "copied": "Copied – change what's different and Save.",
+    "needs": "{{qty}} for {{n}} persons",
+    "needsFixed": "{{qty}} however many persons",
+    "inclWastage": "incl. {{pct}} % wastage",
+    "noRateNames_one": "No rate yet for {{names}} – its cost isn't counted. Add it in",
+    "noRateNames_other": "No rate yet for {{names}} – their cost isn't counted. Add them in"
+  },
+  "materials": {
+    "title": "Raw materials & cost",
+    "button": "Raw materials",
+    "saveFirst": "Save the order first",
+    "sheetLanguage": "Kitchen sheet language",
+    "kitchenSheet": "Kitchen sheet",
+    "totalCost": "Estimated cost",
+    "persons": "Persons (all functions)",
+    "perPlate": "Cost per plate",
+    "noRecipe_one": "{{count}} dish has no recipe – it adds nothing below:",
+    "noRecipe_other": "{{count}} dishes have no recipe – they add nothing below:",
+    "noRate_one": "{{count}} raw material has no rate, so its cost isn't counted",
+    "noRate_other": "{{count}} raw materials have no rate, so their cost isn't counted",
+    "wholeOrder": "Whole order",
+    "perFunction_one": "Per function ({{count}})",
+    "perFunction_other": "Per function ({{count}})",
+    "nothing": "Nothing to show – none of these dishes has a recipe yet.",
+    "packs": "Packs",
+    "personsN_one": "{{count}} person",
+    "personsN_other": "{{count}} persons",
+    "plate": "per plate",
+    "howCalculated": "Calculated from the saved order: recipe quantity × persons ÷ recipe persons (fixed items as they are) + wastage. Prices are the rates on each function's date. Both dishes of a choice (A / B) are counted."
   }
 }

@@ -19,3 +19,9 @@ export function missingLanguages(item: Multilingual): Array<'hi' | 'en'> {
   if (!item.nameEn) missing.push('en')
   return missing
 }
+
+/** Same for names stored on an order ({ gu, hi, en }). */
+export function pickNames(n: { gu: string; hi: string | null; en: string | null } | null | undefined, lang: string): string {
+  if (!n) return ''
+  return pickName({ nameGu: n.gu, nameHi: n.hi, nameEn: n.en }, lang)
+}

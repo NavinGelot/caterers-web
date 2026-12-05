@@ -244,6 +244,14 @@ export function OrderEditorPage() {
         >
           ⬇ PDF
         </Button>
+        <Button
+          variant="secondary"
+          onClick={() => order && navigate(`/app/orders/${order.id}/materials`)}
+          disabled={!order || dirty}
+          title={!order || dirty ? t('materials.saveFirst') : t('materials.title')}
+        >
+          🧮 {t('materials.button')}
+        </Button>
       </div>
 
       {banner && (
