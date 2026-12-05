@@ -9,10 +9,11 @@ import { useItems } from '@/api/items'
 import { money, productMatches, useProducts, useUnits, type Product } from '@/api/inventory'
 import { useLookups } from '@/api/lookups'
 import { api } from '@/api/client'
-import { lineCost, useRecipe, useRecipeSummary, useSaveRecipe, type Recipe, type RecipeLine } from '@/api/recipes'
+import { baseQty, lineCost, useRecipe, useRecipeSummary, useSaveRecipe, type Recipe, type RecipeLine } from '@/api/recipes'
 import { apiErrorMessage } from '@/lib/apiError'
 import { cn } from '@/lib/cn'
 import { pickName } from '@/lib/names'
+import { formatQty } from '@/lib/quantity'
 
 interface Line extends Omit<RecipeLine, 'qty' | 'wastagePct'> {
   key: string
@@ -222,6 +223,15 @@ export function RecipeEditorPage() {
                       <td className="py-2 pr-2">
                         <div lang="gu" className="font-gu font-semibold text-ink-900">{p?.nameGu ?? '?'}</div>
                         <div className="text-xs text-muted">{p ? [p.nameEn, p.active ? null : t('lookup.hidden')].filter(Boolean).join(' · ') : ''}</div>
+                        {p && Number(l.qty) > 0 && (
+                          <div className="text-xs text-brand">
+                            → {t(l.fixed ? 'recipe.needsFixed' : 'recipe.needs', {
+                              qty: formatQty(baseQty(parsed[i], unitById) * (1 + parsed[i].wastagePct / 100), p.unitCode, units, lang),
+                              n: persons || '…',
+                            })}
+                            {parsed[i].wastagePct > 0 && ` (${t('recipe.inclWastage', { pct: parsed[i].wastagePct })})`}
+                          </div>
+                        )}
                         {err && <div className="text-xs text-red-600">{err}</div>}
                       </td>
                       <td className="py-2 pr-2">
@@ -319,7 +329,7 @@ export function RecipeEditorPage() {
             )}
             {noRate.length > 0 && (
               <p className="text-xs text-amber-800 sm:col-span-3">
-                ⚠ {t('recipe.noRateNote', { count: noRate.length })}{' '}
+                ⚠ {t('recipe.noRateNames', { names: noRate.map((l) => productById.get(l.productId)?.nameGu).join(', '), count: noRate.length })}{' '}
                 <Link to="/admin/products" className="underline">
                   {t('admin.nav.products')}
                 </Link>
