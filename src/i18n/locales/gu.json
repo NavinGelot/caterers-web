@@ -35,7 +35,8 @@
   "builder": {
     "nav": {
       "orders": "ઓર્ડર",
-      "newOrder": "નવો ઓર્ડર"
+      "newOrder": "નવો ઓર્ડર",
+      "reports": "રિપોર્ટ"
     },
     "orders": {
       "title": "ઓર્ડર",
@@ -160,7 +161,8 @@
     "PACK_INCOMPLETE": "પેક અને તેમાં કેટલું તે બંને લખો",
     "NOT_A_PACK": "ડબ્બો, બોરી, બૉક્સ, ક્રેટ કે કેન પસંદ કરો",
     "UNIT_DOES_NOT_FIT": "આ એકમ કાચા માલ સાથે મેળ ખાતું નથી (દા.ત. કિલોમાં તોલાતી વસ્તુ માટે લિટર).",
-    "DUPLICATE_PRODUCT": "એક કાચો માલ રેસિપીમાં બે વાર છે."
+    "DUPLICATE_PRODUCT": "એક કાચો માલ રેસિપીમાં બે વાર છે.",
+    "BAD_YEAR": "યોગ્ય વર્ષ પસંદ કરો."
   },
   "lookup": {
     "add": "{{what}} ઉમેરો",
@@ -517,5 +519,37 @@
     "purchaseList": "ખરીદી યાદી",
     "withPrices": "ભાવ સાથે",
     "downloadLanguage": "ડાઉનલોડની ભાષા"
+  },
+  "reports": {
+    "title": "રિપોર્ટ",
+    "next7": "આવતા 7 દિવસ",
+    "next30": "આવતા 30 દિવસ",
+    "functions_one": "{{count}} પ્રસંગ",
+    "functions_other": "{{count}} પ્રસંગ",
+    "persons": "{{n}} માણસો",
+    "waiting": "કન્ફર્મ બાકી",
+    "waitingHint": "ડ્રાફ્ટ કે ભાવ મોકલેલ ઓર્ડર, હજુ આવવાના",
+    "confirmed": "કન્ફર્મ ઓર્ડર",
+    "confirmedHint": "હજુ આવવાના",
+    "upcomingTitle": "આવતા 30 દિવસના પ્રસંગ",
+    "noUpcoming": "આવતા 30 દિવસમાં કોઈ પ્રસંગ નથી.",
+    "date": "તારીખ",
+    "party": "પાર્ટી",
+    "function": "પ્રસંગ",
+    "personsCol": "માણસો",
+    "today": "આજે",
+    "tomorrow": "કાલે",
+    "yearTitle": "વર્ષ",
+    "perMonth": "મહિના પ્રમાણે – {{year}}",
+    "month": "મહિનો",
+    "ordersCol": "ઓર્ડર",
+    "functionsCol": "પ્રસંગ",
+    "total": "કુલ",
+    "monthHint": "પ્રસંગની તારીખ પ્રમાણે. રદ થયેલા ઓર્ડર ગણ્યા નથી.",
+    "topDishes": "સૌથી વધુ મંગાવેલ વાનગી – {{year}}",
+    "times_one": "{{count}} વાર",
+    "times_other": "{{count}} વાર",
+    "noDishes": "આ વર્ષમાં હજુ કોઈ ઓર્ડર નથી.",
+    "topHint": "વાનગી કેટલા પ્રસંગમાં પીરસાઈ તે."
   }
 }

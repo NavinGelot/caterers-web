@@ -11,6 +11,7 @@ import { ProductsPage } from '@/features/admin/inventory/ProductsPage'
 import { MaterialGroupsPage } from '@/features/admin/inventory/MaterialGroupsPage'
 import { SuppliersPage } from '@/features/admin/inventory/SuppliersPage'
 import { MaterialsPage } from '@/features/builder/MaterialsPage'
+import { ReportsPage } from '@/features/builder/ReportsPage'
 import { AccountsPage } from '@/features/admin/users/AccountsPage'
 import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
 import { FunctionTypesPage } from '@/features/admin/lookups/FunctionTypesPage'
@@ -36,6 +37,7 @@ export const router = createBrowserRouter([
           { path: 'orders/new', element: <OrderEditorPage /> },
           { path: 'orders/:orderId', element: <OrderEditorPage /> },
           { path: 'orders/:orderId/materials', element: <MaterialsPage /> },
+          { path: 'reports', element: <ReportsPage /> },
         ],
       },
 

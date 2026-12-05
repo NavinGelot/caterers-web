@@ -35,7 +35,8 @@
   "builder": {
     "nav": {
       "orders": "Orders",
-      "newOrder": "New order"
+      "newOrder": "New order",
+      "reports": "Reports"
     },
     "orders": {
       "title": "Orders",
@@ -160,7 +161,8 @@
     "PACK_INCOMPLETE": "Give both the pack and how much is in it",
     "NOT_A_PACK": "Choose tin, bag, box, crate or can",
     "UNIT_DOES_NOT_FIT": "This unit doesn't fit the raw material (e.g. litres for something weighed in kg).",
-    "DUPLICATE_PRODUCT": "A raw material is in the recipe twice."
+    "DUPLICATE_PRODUCT": "A raw material is in the recipe twice.",
+    "BAD_YEAR": "Please choose a valid year."
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -518,5 +520,37 @@
     "purchaseList": "Purchase list",
     "withPrices": "with prices",
     "downloadLanguage": "Language of the downloads"
+  },
+  "reports": {
+    "title": "Reports",
+    "next7": "Next 7 days",
+    "next30": "Next 30 days",
+    "functions_one": "{{count}} function",
+    "functions_other": "{{count}} functions",
+    "persons": "{{n}} persons",
+    "waiting": "Waiting for confirmation",
+    "waitingHint": "Draft or quoted orders, still to come",
+    "confirmed": "Confirmed orders",
+    "confirmedHint": "Still to come",
+    "upcomingTitle": "Functions in the next 30 days",
+    "noUpcoming": "No functions in the next 30 days.",
+    "date": "Date",
+    "party": "Party",
+    "function": "Function",
+    "personsCol": "Persons",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yearTitle": "Year",
+    "perMonth": "Month by month – {{year}}",
+    "month": "Month",
+    "ordersCol": "Orders",
+    "functionsCol": "Functions",
+    "total": "Total",
+    "monthHint": "By function date. Cancelled orders are not counted.",
+    "topDishes": "Most-ordered dishes – {{year}}",
+    "times_one": "{{count}} time",
+    "times_other": "{{count}} times",
+    "noDishes": "No orders in this year yet.",
+    "topHint": "Number of functions where the dish was served."
   }
 }
