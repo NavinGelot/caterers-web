@@ -40,4 +40,4 @@ Every push to `master` runs `.github/workflows/deploy.yml`: eslint, `npm run bui
   The API must list the site in `APP_CORS_ALLOWED_ORIGINS`.
 - GitHub secrets: `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers", zone `deepakcaterers.site`) and `CLOUDFLARE_ACCOUNT_ID`.
 - The site stays up at night; only the API is off 11 PM – 7 AM, and login then says so.
-- Server setup and API deploy: `deepak-caterers-api/deploy/README.md`. Implementation notes: `deepak-caterers-api/docs/IMPLEMENTATION_NOTES.md`.
+- All project docs live in the API repo `deepak-caterers-api/docs/`: `CHECKLIST.md` (status), `OPERATIONS.md` (live setup: server, DNS, deploys, backup, costs, known problems), `IMPLEMENTATION_NOTES.md` (how the code is built).
