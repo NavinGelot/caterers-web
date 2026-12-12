@@ -1,0 +1,15 @@
+// Cloudflare Workers Static Assets: serves the built React app (dist/) at https://deepakcaterers.site.
+// Deployed by .github/workflows/deploy.yml on every push to master.
+{
+  "name": "deepak-caterers-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // React Router: unknown paths (e.g. /app/orders/5) get index.html
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "deepakcaterers.site", "custom_domain": true },
+    { "pattern": "www.deepakcaterers.site", "custom_domain": true }
+  ]
+}

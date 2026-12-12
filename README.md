@@ -31,3 +31,13 @@ EOF
 chmod +x ~/bin/apply-changes
 grep -q 'HOME/bin' ~/.bashrc || echo 'export PATH="$HOME/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
+## Deploy (Cloudflare)
+
+Every push to `master` runs `.github/workflows/deploy.yml`: eslint, `npm run build`, then `wrangler deploy`
+(config in `wrangler.jsonc`, Workers Static Assets with SPA fallback) → **https://deepakcaterers.site**.
+
+- The API address is baked in at build time from `.env.production` → `VITE_API_URL=https://api.deepakcaterers.site`.
+  The API must list the site in `APP_CORS_ALLOWED_ORIGINS`.
+- GitHub secrets: `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare Workers", zone `deepakcaterers.site`) and `CLOUDFLARE_ACCOUNT_ID`.
+- The site stays up at night; only the API is off 11 PM – 7 AM, and login then says so.
+- Server setup and API deploy: `deepak-caterers-api/deploy/README.md`. Implementation notes: `deepak-caterers-api/docs/IMPLEMENTATION_NOTES.md`.

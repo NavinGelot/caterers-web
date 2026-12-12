@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -37,8 +38,9 @@ export function LoginPage() {
     try {
       await login(values.username, values.password)
       navigate(from, { replace: true })
-    } catch {
-      setError(t('auth.failed'))
+    } catch (e) {
+      // No answer at all = server off (night) or no internet, not a wrong password
+      setError(axios.isAxiosError(e) && !e.response ? t('errors.NETWORK') : t('auth.failed'))
     }
   }
 
