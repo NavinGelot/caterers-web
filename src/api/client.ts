@@ -3,11 +3,13 @@ import { tokenStore } from '@/lib/tokenStore'
 
 /**
  * One axios instance for the whole app.
- * baseURL is relative: in dev Vite proxies /api to Spring Boot (localhost:8080),
- * in production CloudFront routes /api/* to EC2 — same domain, no CORS.
+ * Dev: VITE_API_URL is empty, so /api goes through the Vite proxy to Spring Boot (localhost:8080).
+ * Production: the site is on Cloudflare and the API on https://api.deepakcaterers.site (CORS allowed there).
  */
+export const API_ROOT = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`
+
 export const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: API_ROOT,
   headers: { 'Content-Type': 'application/json' },
 })
 

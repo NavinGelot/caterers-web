@@ -128,7 +128,7 @@
     "USER_NOT_FOUND": "This user no longer exists",
     "VALIDATION": "Please check the highlighted fields",
     "CONFLICT": "This value is already in use",
-    "NETWORK": "Cannot reach the server. Check the connection and try again.",
+    "NETWORK": "Cannot reach the server. It works from 7 AM to 11 PM – check the time and your internet, then try again.",
     "GENERIC": "Something went wrong. Please try again.",
     "NAME_TAKEN": "An entry with this Gujarati name already exists",
     "IN_USE": "This is in use (on orders, templates or dishes) – hide it instead of deleting",
