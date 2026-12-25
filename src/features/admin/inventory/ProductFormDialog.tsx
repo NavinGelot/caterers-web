@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button'
 import { Modal } from '@/components/ui/Modal'
 import { Switch } from '@/components/ui/Switch'
 import { TranslatedField } from '@/components/TranslatedField'
-import { money, useProductRates, useSaveProduct, type Product, type Supplier, type Unit } from '@/api/inventory'
+import { money, useProductRates, useSaveProduct, type Product, type Unit } from '@/api/inventory'
 import type { Lookup } from '@/api/lookups'
 import { apiErrorCode, apiErrorMessage } from '@/lib/apiError'
 import { cn } from '@/lib/cn'
@@ -14,7 +14,6 @@ interface Props {
   product: Product | null
   groups: Lookup[]
   units: Unit[]
-  suppliers: Supplier[]
   defaultGroupId: number | null
   onClose: () => void
   onSaved: (message: string) => void
@@ -30,8 +29,8 @@ const todayIso = () => {
 
 const num = (s: string) => (s.trim() === '' ? null : Number(s))
 
-/** Add / edit a raw material: names (English first, Gujarati / Hindi fill in), unit, pack, rate, min stock, supplier. */
-export function ProductFormDialog({ product, groups, units, suppliers, defaultGroupId, onClose, onSaved }: Props) {
+/** Add / edit a raw material: names (English first, Gujarati / Hindi fill in), unit, pack, rate, min stock. */
+export function ProductFormDialog({ product, groups, units, defaultGroupId, onClose, onSaved }: Props) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language
   const id = useId()
@@ -50,7 +49,6 @@ export function ProductFormDialog({ product, groups, units, suppliers, defaultGr
   const [rate, setRate] = useState(product?.rate?.toString() ?? '')
   const [rateFrom, setRateFrom] = useState(todayIso())
   const [minStock, setMinStock] = useState(product?.minStock?.toString() ?? '')
-  const [supplierId, setSupplierId] = useState<number | null>(product?.supplierId ?? null)
   const [active, setActive] = useState(product?.active ?? true)
   const [tried, setTried] = useState(false)
   const [serverError, setServerError] = useState<{ nameGu?: string; form?: string }>({})
@@ -90,7 +88,7 @@ export function ProductFormDialog({ product, groups, units, suppliers, defaultGr
         rate: num(rate),
         rateFrom: rateChanged ? rateFrom : null,
         minStock: num(minStock),
-        supplierId,
+        supplierId: product?.supplierId ?? null, // not shown in the app; keep what is saved
         active,
       })
       onSaved(t(product ? 'inventory.saved' : 'inventory.added', { name: saved.nameGu }))
@@ -157,11 +155,9 @@ export function ProductFormDialog({ product, groups, units, suppliers, defaultGr
           showHint
         />
 
-        {select(t('inventory.group'), groupId, setGroupId, groups.filter((g) => g.active || g.id === groupId), (g) => pickName(g, lang), t('inventory.noGroup'))}
-
         <div className="grid gap-3 sm:grid-cols-2">
+          {select(t('inventory.group'), groupId, setGroupId, groups.filter((g) => g.active || g.id === groupId), (g) => pickName(g, lang), t('inventory.noGroup'))}
           {select(t('inventory.unit'), unitId, setUnitId, baseUnits, (u) => pickName(u, lang), undefined, errors.unit)}
-          {select(t('inventory.supplier'), supplierId, setSupplierId, suppliers.filter((s) => s.active || s.id === supplierId), (s) => s.name, t('inventory.noSupplier'))}
         </div>
         <p className="-mt-1 text-xs text-muted">{t('inventory.unitHint')}</p>
 

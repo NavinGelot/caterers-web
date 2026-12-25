@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { RequireAuth } from '@/features/auth/RequireAuth'
 import { LoginPage } from '@/features/auth/LoginPage'
+import { LandingPage } from '@/features/landing/LandingPage'
 import { BuilderLayout } from '@/layouts/BuilderLayout'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { OrdersPage } from '@/features/builder/OrdersPage'
@@ -9,8 +10,8 @@ import { AdminHomePage } from '@/features/admin/AdminHomePage'
 import { ConstantPagesPage } from '@/features/admin/constantPages/ConstantPagesPage'
 import { ProductsPage } from '@/features/admin/inventory/ProductsPage'
 import { MaterialGroupsPage } from '@/features/admin/inventory/MaterialGroupsPage'
-import { SuppliersPage } from '@/features/admin/inventory/SuppliersPage'
 import { MaterialsPage } from '@/features/builder/MaterialsPage'
+import { InquiriesPage } from '@/features/builder/InquiriesPage'
 import { ReportsPage } from '@/features/builder/ReportsPage'
 import { AccountsPage } from '@/features/admin/users/AccountsPage'
 import { CategoriesPage } from '@/features/admin/lookups/CategoriesPage'
@@ -21,12 +22,12 @@ import { TemplatesPage } from '@/features/admin/templates/TemplatesPage'
 import { TemplateEditorPage } from '@/features/admin/templates/TemplateEditorPage'
 
 export const router = createBrowserRouter([
+  // Public: landing page and login
+  { path: '/', element: <LandingPage /> },
   { path: '/login', element: <LoginPage /> },
   {
     element: <RequireAuth />,
     children: [
-      { path: '/', element: <Navigate to="/app/orders" replace /> },
-
       // Menu Builder area
       {
         path: '/app',
@@ -37,6 +38,7 @@ export const router = createBrowserRouter([
           { path: 'orders/new', element: <OrderEditorPage /> },
           { path: 'orders/:orderId', element: <OrderEditorPage /> },
           { path: 'orders/:orderId/materials', element: <MaterialsPage /> },
+          { path: 'inquiries', element: <InquiriesPage /> },
           { path: 'reports', element: <ReportsPage /> },
         ],
       },
@@ -56,7 +58,6 @@ export const router = createBrowserRouter([
           { path: 'templates/:templateId', element: <TemplateEditorPage /> },
           { path: 'products', element: <ProductsPage /> },
           { path: 'material-groups', element: <MaterialGroupsPage /> },
-          { path: 'suppliers', element: <SuppliersPage /> },
           { path: 'constant-pages', element: <ConstantPagesPage /> },
           { path: 'accounts', element: <AccountsPage /> },
         ],

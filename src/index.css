@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Cinzel:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Cinzel:wght@600;700&family=Anek+Latin:wght@400;600;700&family=Anek+Gujarati:wght@400;600;700&family=Anek+Devanagari:wght@400;600;700&display=swap');
 @import "tailwindcss";
 
 /* Brand palette sampled from the Deepak Caterers menu PDF */
@@ -19,6 +19,7 @@
   --font-sans: "Poppins", "Hind Vadodara", "Hind", ui-sans-serif, sans-serif;
   --font-gu: "Hind Vadodara", "Poppins", sans-serif;
   --font-hi: "Hind", "Poppins", sans-serif;
+  --font-landing: "Anek Latin", "Anek Gujarati", "Anek Devanagari", ui-sans-serif, sans-serif;  /* public page */
   --font-brand: "Cinzel", Georgia, serif;
 }
 

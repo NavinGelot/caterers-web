@@ -1,10 +1,12 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TopBar } from '@/components/TopBar'
+import { useNewInquiryCount } from '@/api/inquiries'
 import { cn } from '@/lib/cn'
 
 export function BuilderLayout() {
   const { t } = useTranslation()
+  const { data: newInquiries } = useNewInquiryCount()
   const tab = ({ isActive }: { isActive: boolean }) =>
     cn(
       'whitespace-nowrap px-3 py-2.5 text-sm font-medium border-b-2 -mb-px transition-colors',
@@ -23,6 +25,10 @@ export function BuilderLayout() {
           </NavLink>
           <NavLink to="/app/orders/new" className={tab}>
             + {t('builder.nav.newOrder')}
+          </NavLink>
+          <NavLink to="/app/inquiries" className={tab}>
+            {t('builder.nav.inquiries')}
+            {newInquiries ? ` (${newInquiries})` : ''}
           </NavLink>
           <NavLink to="/app/reports" className={tab}>
             {t('builder.nav.reports')}
