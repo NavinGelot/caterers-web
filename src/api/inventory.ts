@@ -59,26 +59,7 @@ export interface RateEntry {
   createdAt: string
 }
 
-export interface Supplier {
-  id: number
-  name: string
-  mobile: string | null
-  address: string | null
-  notes: string | null
-  active: boolean
-  productCount: number
-}
-
-export interface SupplierInput {
-  name: string
-  mobile: string
-  address: string
-  notes: string
-  active: boolean
-}
-
 const PRODUCTS = ['products']
-const SUPPLIERS = ['suppliers']
 
 export function useUnits() {
   return useQuery({
@@ -123,31 +104,6 @@ export function useDeleteProduct() {
       await api.delete(`/products/${id}`)
     },
     onSuccess: invalidate,
-  })
-}
-
-export function useSuppliers() {
-  return useQuery({ queryKey: SUPPLIERS, queryFn: async () => (await api.get<Supplier[]>('/suppliers')).data })
-}
-
-export function useSaveSupplier() {
-  const qc = useQueryClient()
-  return useMutation({
-    mutationFn: async ({ id, ...input }: SupplierInput & { id: number | null }) =>
-      id === null
-        ? (await api.post<Supplier>('/suppliers', input)).data
-        : (await api.put<Supplier>(`/suppliers/${id}`, input)).data,
-    onSuccess: () => qc.invalidateQueries({ queryKey: SUPPLIERS }),
-  })
-}
-
-export function useDeleteSupplier() {
-  const qc = useQueryClient()
-  return useMutation({
-    mutationFn: async (id: number) => {
-      await api.delete(`/suppliers/${id}`)
-    },
-    onSuccess: () => qc.invalidateQueries({ queryKey: SUPPLIERS }),
   })
 }
 
