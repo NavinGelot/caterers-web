@@ -36,6 +36,7 @@
     "nav": {
       "orders": "Orders",
       "newOrder": "New order",
+      "inquiries": "Inquiries",
       "reports": "Reports"
     },
     "orders": {
@@ -162,7 +163,9 @@
     "NOT_A_PACK": "Choose tin, bag, box, crate or can",
     "UNIT_DOES_NOT_FIT": "This unit doesn't fit the raw material (e.g. litres for something weighed in kg).",
     "DUPLICATE_PRODUCT": "A raw material is in the recipe twice.",
-    "BAD_YEAR": "Please choose a valid year."
+    "BAD_YEAR": "Please choose a valid year.",
+    "BAD_MOBILE": "Enter a 10-digit mobile number.",
+    "TOO_MANY_INQUIRIES": "Too many inquiries were sent from here. Please call us instead."
   },
   "lookup": {
     "add": "Add {{what}}",
@@ -552,5 +555,62 @@
     "times_other": "{{count}} times",
     "noDishes": "No orders in this year yet.",
     "topHint": "Number of functions where the dish was served."
+  },
+  "landing": {
+    "login": "Login",
+    "openApp": "Open app",
+    "title": "Turning your events into memorable moments",
+    "intro": "Catering for weddings, parties and company events, from Deesa.",
+    "send": "Send inquiry",
+    "call": "Call us",
+    "directions": "Get directions",
+    "cater": "What we cater",
+    "occasions": {
+      "weddings": "Weddings",
+      "parties": "Parties",
+      "corporate": "Corporate events",
+      "birthdays": "Birthdays"
+    },
+    "taste": "Taste the difference",
+    "tasteText": "An experienced team, pure ingredients and good service at every counter.",
+    "dish": {
+      "puri": "Puri",
+      "laddu": "Laddu",
+      "salad": "Fresh salad",
+      "lapsi": "Dry fruit lapsi"
+    },
+    "photo": {
+      "flowers": "Flower vase above a line of golden serving dishes",
+      "hall": "Golden buffet hall with flowers and lights",
+      "bowls": "Stacked white bowls beside a Deepak Caterers welcome sign"
+    },
+    "book": "Book your event",
+    "name": "Your name",
+    "optional": "optional",
+    "mobile": "Mobile number",
+    "occasion": "What is it for?",
+    "choose": "Choose one",
+    "other": "Other",
+    "sent": "Inquiry sent",
+    "sentText": "Thank you. We will call you soon.",
+    "closed": "We cannot take online inquiries right now. The form works from 7 AM to 11 PM. Please call us instead.",
+    "orCall": "Or call us",
+    "address1": "Deepak Hotel, Airport Char Rasta",
+    "address2": "Deesa, Banaskantha 385535"
+  },
+  "inquiries": {
+    "title": "Inquiries",
+    "status": {
+      "NEW": "New",
+      "CALLED": "Called"
+    },
+    "noName": "No name given",
+    "noOccasion": "Other / not chosen",
+    "noNew": "No new inquiries. Everybody has been called.",
+    "empty": "No inquiries yet.",
+    "markCalled": "Mark as called",
+    "markNew": "Mark as new",
+    "deleteTitle": "Delete inquiry?",
+    "deleteConfirm": "The inquiry from {{who}} will be deleted for good."
   }
 }
