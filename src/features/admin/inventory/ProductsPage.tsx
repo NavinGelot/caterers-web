@@ -13,7 +13,6 @@ import {
   useDeleteProduct,
   useProducts,
   useSaveProduct,
-  useSuppliers,
   useUnits,
   type Product,
 } from '@/api/inventory'
@@ -32,7 +31,6 @@ export function ProductsPage() {
   const { data: products, isLoading, isError, refetch } = useProducts()
   const { data: groups = [] } = useLookups('material-groups')
   const { data: units = [] } = useUnits()
-  const { data: suppliers = [] } = useSuppliers()
   const save = useSaveProduct()
   const del = useDeleteProduct()
   const [query, setQuery] = useState('')
@@ -42,7 +40,6 @@ export function ProductsPage() {
 
   const unitById = useMemo(() => new Map(units.map((u) => [u.id, u])), [units])
   const groupById = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups])
-  const supplierById = useMemo(() => new Map(suppliers.map((s) => [s.id, s])), [suppliers])
 
   const counts = useMemo(() => {
     const m = new Map<string | number, number>([['all', products?.length ?? 0], ['norate', 0]])
@@ -104,10 +101,6 @@ export function ProductsPage() {
         <Link to="/admin/material-groups" className="text-brand underline">
           {t('admin.nav.materialGroups')}
         </Link>
-        {' · '}
-        <Link to="/admin/suppliers" className="text-brand underline">
-          {t('admin.nav.suppliers')}
-        </Link>
       </p>
 
       <div className="mb-4 space-y-3">
@@ -156,7 +149,6 @@ export function ProductsPage() {
                       <th className="px-4 py-2.5 font-semibold">{t('inventory.group')}</th>
                       <th className="px-4 py-2.5 font-semibold">{t('inventory.pack')}</th>
                       <th className="px-4 py-2.5 font-semibold">{t('inventory.rateShort')}</th>
-                      <th className="px-4 py-2.5 font-semibold">{t('inventory.supplier')}</th>
                       <th className="px-4 py-2.5 font-semibold">{t('inventory.inUse')}</th>
                       <th className="px-4 py-2.5" />
                     </tr>
@@ -177,7 +169,6 @@ export function ProductsPage() {
                         <td className="px-4 py-2.5">
                           {rateText(p) ?? <span className="text-amber-700">{t('inventory.noRate')}</span>}
                         </td>
-                        <td className="px-4 py-2.5 text-label">{p.supplierId !== null ? supplierById.get(p.supplierId)?.name : '—'}</td>
                         <td className="px-4 py-2.5">
                           <Switch checked={p.active} onChange={(v) => toggle(p, v)} label={t('inventory.inUseToggle', { name: p.nameGu })} disabled={save.isPending} />
                         </td>
@@ -238,7 +229,6 @@ export function ProductsPage() {
           product={dialog.kind === 'edit' ? dialog.product : null}
           groups={groups}
           units={units}
-          suppliers={suppliers}
           defaultGroupId={typeof group === 'number' ? group : null}
           onClose={() => setDialog(null)}
           onSaved={(m) => {

@@ -10,7 +10,6 @@ import { AdminHomePage } from '@/features/admin/AdminHomePage'
 import { ConstantPagesPage } from '@/features/admin/constantPages/ConstantPagesPage'
 import { ProductsPage } from '@/features/admin/inventory/ProductsPage'
 import { MaterialGroupsPage } from '@/features/admin/inventory/MaterialGroupsPage'
-import { SuppliersPage } from '@/features/admin/inventory/SuppliersPage'
 import { MaterialsPage } from '@/features/builder/MaterialsPage'
 import { InquiriesPage } from '@/features/builder/InquiriesPage'
 import { ReportsPage } from '@/features/builder/ReportsPage'
@@ -59,7 +58,6 @@ export const router = createBrowserRouter([
           { path: 'templates/:templateId', element: <TemplateEditorPage /> },
           { path: 'products', element: <ProductsPage /> },
           { path: 'material-groups', element: <MaterialGroupsPage /> },
-          { path: 'suppliers', element: <SuppliersPage /> },
           { path: 'constant-pages', element: <ConstantPagesPage /> },
           { path: 'accounts', element: <AccountsPage /> },
         ],

@@ -70,8 +70,7 @@
       "constantPages": "Constant pages",
       "accounts": "Users",
       "products": "Raw materials",
-      "materialGroups": "Material groups",
-      "suppliers": "Suppliers"
+      "materialGroups": "Material groups"
     }
   },
   "users": {
@@ -157,7 +156,6 @@
     "PAGES_IN_USE": "These pages are in use – use another version first.",
     "PAGES_USED_BY_PDFS": "PDFs already sent use these pages, so they are kept.",
     "PRODUCT_NAME_TAKEN": "A raw material with this Gujarati name already exists",
-    "SUPPLIER_NAME_TAKEN": "A supplier with this name already exists",
     "NOT_A_BASE_UNIT": "Choose kg, litre, piece, bunch, bottle, cylinder or packet",
     "PACK_INCOMPLETE": "Give both the pack and how much is in it",
     "NOT_A_PACK": "Choose tin, bag, box, crate or can",
@@ -425,8 +423,6 @@
     "from": "from {{date}}",
     "noRate": "No rate",
     "badNumber": "Enter a number 0 or more",
-    "supplier": "Supplier",
-    "noSupplier": "— none —",
     "inUse": "In use",
     "inUseHint": "Hidden raw materials are not offered in recipes",
     "inUseToggle": "In use: {{name}}",
@@ -440,19 +436,6 @@
     "groupsTitle": "Groups of raw materials",
     "groupSingular": "group",
     "groupsHint": "Used to sort raw materials and the purchase list. Drag to change the order."
-  },
-  "supplier": {
-    "add": "Add supplier",
-    "addTitle": "Add supplier",
-    "editTitle": "Edit supplier",
-    "pageHint": "Shops and wholesalers you buy raw materials from. Pick one on a raw material; the purchase list will be grouped by supplier.",
-    "none": "No suppliers yet.",
-    "name": "Name",
-    "address": "Address",
-    "products_one": "{{count}} raw material",
-    "products_other": "{{count}} raw materials",
-    "deleteTitle": "Delete supplier?",
-    "deleteConfirm": "Delete “{{name}}”?"
   },
   "recipe": {
     "title": "Recipe",

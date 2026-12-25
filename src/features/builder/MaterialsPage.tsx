@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { money, useSuppliers, useUnits } from '@/api/inventory'
+import { money, useUnits } from '@/api/inventory'
 import { useLookups } from '@/api/lookups'
 import { downloadKitchenSheet, downloadPurchaseList } from '@/api/pdfs'
 import { useRequirements, type FunctionNeeds, type NeededMaterial } from '@/api/requirements'
@@ -21,7 +21,6 @@ export function MaterialsPage() {
   const { data: req, isLoading, isError, error, refetch } = useRequirements(orderId)
   const { data: units = [] } = useUnits()
   const { data: groups = [] } = useLookups('material-groups')
-  const { data: suppliers = [] } = useSuppliers()
   const [tab, setTab] = useState<'total' | 'functions'>('total')
   const [sheetLang, setSheetLang] = useState<PdfLanguage>('gu')
   const [busy, setBusy] = useState<'sheet' | 'purchase' | null>(null)
@@ -185,7 +184,6 @@ export function MaterialsPage() {
             name={name}
             qty={q}
             packs={(m) => (m.packs === null ? '' : `${m.packs} ${unitName(m.purchaseUnitId)}`)}
-            supplier={(m) => suppliers.find((s) => s.id === m.supplierId)?.name ?? ''}
             rateText={(m) => (m.rate === null ? null : `${money(m.rate)} / ${unitName(m.unitId)}`)}
           />
         ))}
@@ -249,7 +247,6 @@ function MaterialTable({
   name,
   qty,
   packs,
-  supplier,
   rateText,
 }: {
   rows: NeededMaterial[]
@@ -257,7 +254,6 @@ function MaterialTable({
   name: (m: NeededMaterial) => string
   qty: (m: NeededMaterial) => string
   packs: (m: NeededMaterial) => string
-  supplier: (m: NeededMaterial) => string
   rateText: (m: NeededMaterial) => string | null
 }) {
   const { t, i18n } = useTranslation()
@@ -269,7 +265,6 @@ function MaterialTable({
             <th className="px-3 py-2 font-semibold">{t('recipe.rawMaterial')}</th>
             <th className="px-3 py-2 text-right font-semibold">{t('recipe.qty')}</th>
             <th className="px-3 py-2 text-right font-semibold">{t('materials.packs')}</th>
-            <th className="hidden px-3 py-2 font-semibold md:table-cell">{t('inventory.supplier')}</th>
             <th className="px-3 py-2 text-right font-semibold">{t('inventory.rateShort')}</th>
             <th className="px-3 py-2 text-right font-semibold">{t('recipe.cost')}</th>
           </tr>
@@ -280,7 +275,7 @@ function MaterialTable({
             if (i === 0 || rows[i - 1].groupId !== m.groupId) {
               out.push(
                 <tr key={`g${m.groupId}`} className="bg-page/60">
-                  <td colSpan={6} className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-brand">
+                  <td colSpan={5} className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-brand">
                     {groupName(m.groupId)}
                   </td>
                 </tr>,
@@ -294,7 +289,6 @@ function MaterialTable({
                 </td>
                 <td className="px-3 py-2 text-right font-semibold">{qty(m)}</td>
                 <td className="px-3 py-2 text-right">{packs(m)}</td>
-                <td className="hidden px-3 py-2 text-label md:table-cell">{supplier(m)}</td>
                 <td className="px-3 py-2 text-right text-label">{rateText(m) ?? <span className="text-amber-700">{t('inventory.noRate')}</span>}</td>
                 <td className="px-3 py-2 text-right font-semibold">{m.cost === null ? '—' : money(Math.round(m.cost))}</td>
               </tr>,
